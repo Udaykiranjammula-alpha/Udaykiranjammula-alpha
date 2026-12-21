@@ -27,6 +27,18 @@ class ProfileEdition(unittest.TestCase):
         self.assertGreaterEqual(len(artwork), 11)
         self.assertFalse(artwork - set(re.findall(LINK, NOTES)))
 
+    def test_calendar(self):
+        import json
+        import runpy
+        render = runpy.run_path(str(ROOT / 'scripts/render_orbit.py'))['render']
+        days = json.loads((ROOT / 'data/contributions.json').read_text())['days']
+        output = render(days)
+        self.assertEqual(output.strip(), (ROOT / 'assets/orbit.svg').read_text().strip())
+        self.assertEqual(output.count('<path transform="rotate('), 90)
+        empty = render([dict(d, count=0) for d in days])
+        self.assertIn('0 ACTIVE DAYS', empty)
+        ElementTree.fromstring(empty)
+
     def test_artwork(self):
         self.assertEqual(len(CARDS), 14)
         total = 0
@@ -42,6 +54,14 @@ class ProfileEdition(unittest.TestCase):
                 self.assertEqual(int.from_bytes(raw[4:8], 'little') + 8, len(raw))
         footer = ROOT / 'assets/horizon.svg'
         self.assertIn('](assets/horizon.svg)', MAIN)
+        for name in ['race', 'flow', 'bytes', 'orbit']:
+            asset = ROOT / 'assets' / (name + '.svg')
+            self.assertIn(f'](assets/{name}.svg)', MAIN)
+            self.assertIn('prefers-reduced-motion', asset.read_text())
+            ElementTree.parse(asset)
+            total += asset.stat().st_size
+        self.assertEqual(MAIN.count('<details>'), 3)
+        self.assertEqual(MAIN.count('</details>'), 3)
         ElementTree.parse(footer)
         self.assertLess(total + footer.stat().st_size, 1024 * 1024)
 

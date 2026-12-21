@@ -2,11 +2,40 @@
 
 **[Text edition](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md)** · [Projects](https://github.com/Udaykiranjammula-alpha?tab=repositories) · [Email](mailto:2500031243@kluniversity.in)
 
+[![90 days of GitHub contributions. One ray per day, clockwise from the top. Longer rays mean more contributions.](assets/orbit.svg)](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/data/contributions.json)
+
 <a href="https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator#benchmark-results"><img src="edition/radio.webp" width="100%" alt="ESP32 benchmark. The two groups of eight neurons took 9 and 13 µs. One board ran full inference in 22 µs. The wireless round trip including remote computation took 3,754 µs. Open the results."></a>
+
+<details>
+<summary><strong>How many times can one board finish first?</strong></summary>
+
+![170 dots represent 170 local runs at 22 microseconds each.](assets/race.svg)
+
+At the measured rate, 170 runs take 3,740 µs. That leaves 14 µs before the remote result arrives. This is a time comparison calculated from the benchmark.
+
+</details>
 
 <a href="https://github.com/Udaykiranjammula-alpha/uday-ai-local-server"><img src="edition/pocket.webp" width="100%" alt="Uday AI. Qwen used 450–600 MB of a Redmi 7A’s 2 GB of RAM at a 2,048-token context. Four threads gave steadier performance than eight. Open the server project."></a>
 
+<details>
+<summary><strong>Follow a prompt from laptop to phone</strong></summary>
+
+![A browser sends a prompt to the Redmi 7A, which sends generated tokens back.](assets/flow.svg)
+
+The browser handles input and display. Termux runs llama.cpp on the phone. I used a Q2_K model to leave memory for the conversation.
+
+</details>
+
 <a href="https://github.com/Udaykiranjammula-alpha/file-dna"><img src="edition/filedna.webp" width="100%" alt="FileDNA for Windows and Android. A PDF starts with 25 50 44 46 2D, even if renamed to holiday.jpg. Explore the project."></a>
+
+<details>
+<summary><strong>Read the first bytes of three file types</strong></summary>
+
+![PDF starts with 25 50 44 46 2D, PNG with 89 50 4E 47, and JPEG with FF D8.](assets/bytes.svg)
+
+The first four PNG bytes are shown here. The complete eight-byte signature is `89 50 4E 47 0D 0A 1A 0A`.
+
+</details>
 
 <img src="edition/index.webp" width="100%" alt="Project archive — seven more projects">
 
