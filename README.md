@@ -2,6 +2,8 @@
 
 # Jammula Uday Kiran
 
+**[ZOR Gallery · 5 illustrated projects](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/ZOR.md)**
+
 **B.Tech Computer Science · KL University · Guntur, India**
 
 I write software for small machines and build tools to see where their time goes. My favorite result so far came from two ESP32s. **One board could run the whole neural network 170 times while it waited for the other to reply.**

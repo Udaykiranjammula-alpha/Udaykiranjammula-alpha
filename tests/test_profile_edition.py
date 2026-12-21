@@ -101,6 +101,15 @@ class ProfileEdition(unittest.TestCase):
             self.assertIn(item, MAIN)
         self.assertNotRegex(MAIN, r'(?i)github.com/Udaykiranjammula-alpha/(zor-music|zor-ai-v2)')
 
+    def test_gallery(self):
+        gallery = (ROOT / 'ZOR.md').read_text(encoding='utf-8')
+        self.assertIn('/blob/main/ZOR.md)', MAIN)
+        for project in ['sentinel', 'sorzor', 'music', 'ai', 'amaravati']:
+            path = 'mobile/' + project + '.jpg'
+            self.assertEqual(gallery.count('](' + path + ')'), 2)
+            self.assertTrue((ROOT / path).is_file())
+        self.assertNotIn('cdn.jsdelivr.net', gallery)
+
     def test_reading_paths(self):
         for anchor in re.findall(r'\]\(#([^)]+)\)', MAIN):
             self.assertIn('## ' + anchor.replace('-', ' '), MAIN.lower())
