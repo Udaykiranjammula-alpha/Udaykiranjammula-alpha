@@ -27,6 +27,15 @@ jobs:
       - run: python scripts/render_heatmap.py
       - run: python scripts/render_orbit.py
       - run: python scripts/activity.py
+      - name: Export phone-friendly charts
+        run: |
+          if ! command -v rsvg-convert >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends librsvg2-bin
+          fi
+          for name in activity orbit; do
+            rsvg-convert --width 960 "assets/$name.svg" -o "mobile/$name.png"
+          done
       - run: python tests/test_profile_edition.py
       - name: Commit generated updates when changed
         run: |
@@ -34,12 +43,12 @@ jobs:
             echo "Contribution counts unchanged."
             exit 0
           fi
-          if git diff --quiet -- data/contributions.json assets/contrib-heatmap.svg assets/orbit.svg assets/activity.svg ACTIVITY.md; then
+          if git diff --quiet -- data/contributions.json assets/contrib-heatmap.svg assets/orbit.svg assets/activity.svg ACTIVITY.md mobile/activity.png mobile/orbit.png README.md; then
             echo "No generated changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/contributions.json assets/contrib-heatmap.svg assets/orbit.svg assets/activity.svg ACTIVITY.md
+          git add data/contributions.json assets/contrib-heatmap.svg assets/orbit.svg assets/activity.svg ACTIVITY.md mobile/activity.png mobile/orbit.png README.md
           git commit -m "chore: update contribution heatmap"
           git push

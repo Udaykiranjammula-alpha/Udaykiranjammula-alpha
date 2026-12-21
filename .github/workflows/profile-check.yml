@@ -2,9 +2,9 @@ name: Check profile edition
 on:
   push:
     branches: [main]
-    paths: ['README.md', 'NOTES.md', 'edition/**', 'assets/horizon.svg', 'assets/orbit.svg', 'assets/activity.svg', 'ACTIVITY.md', 'scripts/activity.py', 'assets/flow.svg', 'assets/bytes.svg', 'assets/race.svg', 'data/contributions.json', 'scripts/render_orbit.py', 'tests/test_profile_edition.py', '.github/workflows/profile-check.yml']
+    paths: ['README.md', 'NOTES.md', 'edition/**', 'mobile/**', 'EXHIBIT.md', 'assets/horizon.svg', 'assets/orbit.svg', 'assets/activity.svg', 'ACTIVITY.md', 'scripts/activity.py', 'assets/flow.svg', 'assets/bytes.svg', 'assets/race.svg', 'data/contributions.json', 'scripts/render_orbit.py', 'tests/test_profile_edition.py', '.github/workflows/profile-check.yml']
   pull_request:
-    paths: ['README.md', 'NOTES.md', 'edition/**', 'assets/horizon.svg', 'assets/orbit.svg', 'assets/activity.svg', 'ACTIVITY.md', 'scripts/activity.py', 'assets/flow.svg', 'assets/bytes.svg', 'assets/race.svg', 'data/contributions.json', 'scripts/render_orbit.py', 'tests/test_profile_edition.py', '.github/workflows/profile-check.yml']
+    paths: ['README.md', 'NOTES.md', 'edition/**', 'mobile/**', 'EXHIBIT.md', 'assets/horizon.svg', 'assets/orbit.svg', 'assets/activity.svg', 'ACTIVITY.md', 'scripts/activity.py', 'assets/flow.svg', 'assets/bytes.svg', 'assets/race.svg', 'data/contributions.json', 'scripts/render_orbit.py', 'tests/test_profile_edition.py', '.github/workflows/profile-check.yml']
 permissions:
   contents: read
 jobs:

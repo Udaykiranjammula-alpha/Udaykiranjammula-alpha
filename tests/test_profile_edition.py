@@ -7,13 +7,14 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 MAIN = (ROOT / 'README.md').read_text(encoding='utf-8')
 NOTES = (ROOT / 'NOTES.md').read_text(encoding='utf-8')
-CARDS = re.findall(r'<img\b[^>]*>', MAIN)
+EXHIBIT = (ROOT / 'EXHIBIT.md').read_text(encoding='utf-8')
+CARDS = re.findall(r'<img\b[^>]*>', EXHIBIT)
 LINK = r'https://github\.com/Udaykiranjammula-alpha/([\w.-]+)'
 
 
 class ProfileEdition(unittest.TestCase):
     def test_text_access(self):
-        intro = MAIN.split('<a href=', 1)[0]
+        intro = MAIN
         self.assertIn('/blob/main/NOTES.md)', intro)
         self.assertIn('](mailto:', intro)
         self.assertNotRegex(NOTES, r'!\[|<img')
@@ -23,7 +24,7 @@ class ProfileEdition(unittest.TestCase):
             self.assertIn('## ' + anchor.replace('-', ' '), NOTES.lower())
 
     def test_every_project_has_a_text_link(self):
-        artwork = set(re.findall('<a href="' + LINK, MAIN))
+        artwork = set(re.findall('<a href="' + LINK, EXHIBIT))
         self.assertGreaterEqual(len(artwork), 11)
         self.assertFalse(artwork - set(re.findall(LINK, NOTES)))
 
@@ -48,7 +49,8 @@ class ProfileEdition(unittest.TestCase):
         self.assertEqual(chart, (ROOT / 'assets/activity.svg').read_text())
         self.assertEqual(report, (ROOT / 'ACTIVITY.md').read_text())
         self.assertEqual(chart.count('<title>'), 366)
-        self.assertIn('](assets/activity.svg)', MAIN)
+        self.assertIn('/mobile/activity.png?', MAIN)
+        self.assertIn(runpy.run_path(str(ROOT / 'scripts/activity.py'))['mobile_summary'](data), MAIN)
         days = data['days'][-365:]
         for value in [0, 1]:
             chart, report = build(dict(data, days=[dict(d, count=value) for d in days]))
@@ -59,6 +61,29 @@ class ProfileEdition(unittest.TestCase):
             build(dict(data, days=days[:-1]))
         with self.assertRaises(ValueError):
             build(dict(data, days=days[:-1]+[days[-2]]))
+
+    def test_mobile_profile_without_images(self):
+        text = re.sub(r'!\[[^]]*\]\([^)]+\)', '', MAIN)
+        self.assertNotIn('<details', text)
+        self.assertNotIn('<img', text)
+        for item in ['# Jammula Uday Kiran', 'contributions**', 'Longest streak', 'Last four weeks',
+                     '22 µs', '3,754 µs', 'Redmi 7A', 'FileDNA', 'Lens of Uday', 'mailto:']:
+            self.assertIn(item, text)
+        self.assertGreaterEqual(len(set(re.findall(LINK, text))), 12)
+
+    def test_direct_images(self):
+        urls = re.findall(r'!\[[^]]+\]\(([^)]+)\)', MAIN)
+        self.assertEqual(len(urls), 7)
+        total = 0
+        for url in urls:
+            prefix = 'https://raw.githubusercontent.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/main/mobile/'
+            self.assertTrue(url.startswith(prefix))
+            name = url[len(prefix):].split('?')[0]
+            self.assertRegex(name, r'^[a-z]+\.(jpg|png)$')
+            raw = (ROOT / 'mobile' / name).read_bytes()
+            self.assertTrue(raw.startswith(bytes.fromhex('89504e470d0a1a0a' if name.endswith('.png') else 'ffd8ff')))
+            total += len(raw)
+        self.assertLess(total, 1200000)
 
     def test_artwork(self):
         self.assertEqual(len(CARDS), 14)
@@ -74,15 +99,15 @@ class ProfileEdition(unittest.TestCase):
                 self.assertEqual(raw[8:12], b'WEBP')
                 self.assertEqual(int.from_bytes(raw[4:8], 'little') + 8, len(raw))
         footer = ROOT / 'assets/horizon.svg'
-        self.assertIn('](assets/horizon.svg)', MAIN)
+        self.assertIn('](assets/horizon.svg)', EXHIBIT)
         for name in ['race', 'flow', 'bytes', 'orbit']:
             asset = ROOT / 'assets' / (name + '.svg')
-            self.assertIn(f'](assets/{name}.svg)', MAIN)
+            self.assertIn(f'](assets/{name}.svg)', EXHIBIT)
             self.assertIn('prefers-reduced-motion', asset.read_text())
             ElementTree.parse(asset)
             total += asset.stat().st_size
-        self.assertEqual(MAIN.count('<details>'), 3)
-        self.assertEqual(MAIN.count('</details>'), 3)
+        self.assertEqual(EXHIBIT.count('<details>'), 3)
+        self.assertEqual(EXHIBIT.count('</details>'), 3)
         ElementTree.parse(footer)
         self.assertLess(total + footer.stat().st_size + (ROOT / "assets/activity.svg").stat().st_size, 1024 * 1024)
 

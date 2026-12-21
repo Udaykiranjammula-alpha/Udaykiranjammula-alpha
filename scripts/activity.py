@@ -78,7 +78,7 @@ def build(data):
         text(x,1109,k,25,'#ccc','monospace','middle')
     text(480,1183,f'UPDATED  /  {stamp:%d %b %Y  %H:%M} IST',26,'#bbb','monospace','middle')
     svg.append('</svg>')
-    page=['# GitHub activity',f'Public GitHub calendar from **{start:%d %b %Y}** through **{end:%d %b %Y}**. Fetched {stamp:%d %b %Y at %H:%M} IST. The last day may be incomplete.','[Profile](https://github.com/Udaykiranjammula-alpha) · [Source calendar](https://github.com/users/Udaykiranjammula-alpha/contributions) · [Daily data](data/contributions.json)','![Rolling 365-day contribution heatmap](assets/activity.svg)','## At a glance',f'**{total:,} contributions** across **{active} active days**. The streak ending on the final calendar date is **{streak} days**. The longest streak within the window is **{longest} days**.',f'The last seven calendar days recorded **{week[0]}** contributions, compared with **{week[1]}** over the preceding seven.']
+    page=['# GitHub activity',f'Public GitHub calendar from **{start:%d %b %Y}** through **{end:%d %b %Y}**. Fetched {stamp:%d %b %Y at %H:%M} IST. The last day may be incomplete.','[Profile](https://github.com/Udaykiranjammula-alpha) · [Source calendar](https://github.com/users/Udaykiranjammula-alpha/contributions) · [Daily data](data/contributions.json)','![Rolling 365-day contribution heatmap](https://raw.githubusercontent.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/main/mobile/activity.png)','## At a glance',f'**{total:,} contributions** across **{active} active days**. The streak ending on the final calendar date is **{streak} days**. The longest streak within the window is **{longest} days**.',f'The last seven calendar days recorded **{week[0]}** contributions, compared with **{week[1]}** over the preceding seven.']
     if peak:
         page.append(f'Highest daily count: **{peak}** on {best_day:%d %B %Y}. In a tie, the earliest day is shown.')
     page.extend(['## Monthly totals','The first and last months include only days inside this window.','Month | Contributions | Active days | Peak day count\n---|---:|---:|---:\n'+'\n'.join(f'{k} | {sum(n for _,n in v)} | {sum(n>0 for _,n in v)} / {len(v)} | {max(n for _,n in v)}' for k,v in reversed(months))])
@@ -94,7 +94,56 @@ def build(data):
     return output,'\n\n'.join(page)+'\n'
 
 
+def mobile_summary(data):
+    days = calendar(data)
+    stamp = datetime.fromisoformat(data['fetched_at'].replace('Z','+00:00')).astimezone(IST)
+    current = longest = 0
+    for _, count in days:
+        current = current+1 if count else 0
+        longest = max(current, longest)
+    peak, value = max(days, key=lambda pair:pair[1])
+    raw = 'https://raw.githubusercontent.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/main/mobile/'
+    version = stamp.strftime('%Y%m%d%H%M')
+    last = days[-1][0]
+    rows = []
+    for i in range(4):
+        chunk = days[-28:][7*i:7*i+7]
+        marks = ''.join('▁▂▄▆█'[sum(n>=x for x in (1,5,10,20))] for _,n in chunk)
+        rows.append(f"{chunk[0][0]:%d %b} | `{marks}` | {sum(n for _,n in chunk)}")
+    return '\n'.join([
+        f"**{sum(n for _,n in days):,} contributions** · **{current}-day streak**",
+        '',
+        f"![365-day contribution heatmap]({raw}activity.png?v={version})",
+        '',
+        "Last 365 days | Count", "---|---:",
+        f"Active days | {sum(n>0 for _,n in days)}",
+        f"Longest streak | {longest} days",
+        f"Highest day · {peak:%d %b} | {value}",
+        f"Last 7 days | {sum(n for _,n in days[-7:])}",
+        f"Previous 7 days | {sum(n for _,n in days[-14:-7])}",
+        f"Last 30 days | {sum(n for _,n in days[-30:])}",
+        f"{last:%B} so far | {sum(n for d,n in days if d.month==last.month and d.year==last.year)}",
+        '', '### Last four weeks', '',
+        'From | Daily activity | Total', '---|---|---:', *rows, '',
+        'Each bar is one day, from left to right. Heights start at 0, 1, 5, 10 and 20 contributions.',
+        '', '### Last 90 days','',
+        f"![One ray per day, clockwise from the top]({raw}orbit.png?v={version})",
+        '',
+        f"**{sum(n for _,n in days[-90:])} contributions** on **{sum(n>0 for _,n in days[-90:])} days**. Longer rays represent more activity.",
+        '',
+        f"Updated {stamp:%d %b %Y at %H:%M} IST. Checked hourly. The latest day may be incomplete."
+    ])
+
+
+def update_readme(data):
+    path = ROOT/'README.md'
+    before, block = path.read_text(encoding='utf8').split('<!-- activity:start -->')
+    _, after = block.split('<!-- activity:end -->')
+    path.write_text(before+'<!-- activity:start -->\n'+mobile_summary(data)+'\n<!-- activity:end -->'+after, encoding='utf8')
+
+
 if __name__ == '__main__':
     chart, report=build(json.loads((ROOT/'data/contributions.json').read_text()))
     (ROOT/'assets/activity.svg').write_text(chart,encoding='utf8')
     (ROOT/'ACTIVITY.md').write_text(report,encoding='utf8')
+    update_readme(json.loads((ROOT/'data/contributions.json').read_text()))
