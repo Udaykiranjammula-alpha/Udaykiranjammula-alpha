@@ -1,0 +1,18 @@
+name: Check profile edition
+on:
+  push:
+    branches: [main]
+    paths: ['README.md', 'NOTES.md', 'edition/**', 'assets/horizon.svg', 'tests/test_profile_edition.py', '.github/workflows/profile-check.yml']
+  pull_request:
+    paths: ['README.md', 'NOTES.md', 'edition/**', 'assets/horizon.svg', 'tests/test_profile_edition.py', '.github/workflows/profile-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tests/test_profile_edition.py
