@@ -2,6 +2,10 @@
 
 **Jammula Uday Kiran** · [Full profile](README.md) · [Engineering notes](NOTES.md)
 
+![ZOR in orbit](motion/kinetic.gif)
+
+[Watch Four Forms](motion/forms.mp4) · [How the wordmark moves](MOTION.md#four-forms)
+
 [Jump to the five animations](#motion-index) · [Read without images](NOTES.md)
 
 Five concept illustrations. Tap a project title to open the original image.

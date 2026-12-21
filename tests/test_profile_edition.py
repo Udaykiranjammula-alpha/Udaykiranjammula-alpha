@@ -144,7 +144,7 @@ class ProfileEdition(unittest.TestCase):
         pulse = runpy.run_path(str(ROOT / 'scripts/activity.py'))['pulse']
         self.assertIn(pulse(data), MAIN)
         self.assertIn('**84 contributions**', pulse(dict(data, days=[dict(d, count=1) for d in data['days']])))
-        for name in ('weeks', 'phone', 'radio', 'header', 'zor', 'sentinel', 'wake', 'vinyl', 'arena', 'curb', 'dial', 'lab', 'dusk'):
+        for name in ('weeks', 'phone', 'radio', 'header', 'sentinel', 'wake', 'vinyl', 'arena', 'curb', 'dial', 'lab', 'dusk'):
             self.assertIn('@main/motion/' + name + '.gif', MAIN)
             raw = (ROOT / 'motion' / (name + '.gif')).read_bytes()
             self.assertTrue(raw.startswith(b'GIF89a'))
@@ -153,7 +153,7 @@ class ProfileEdition(unittest.TestCase):
             self.assertLess(len(raw), 512000)
 
     def test_film(self):
-        for name, budget in [('signature', 700000), ('resonance', 3300000), ('avenue', 1500000)]:
+        for name, budget in [('kinetic', 1400000), ('zor', 512000), ('signature', 700000), ('resonance', 3300000), ('avenue', 1500000)]:
             raw = (ROOT / 'motion' / (name + '.gif')).read_bytes()
             self.assertLess(len(raw), budget)
             self.assertTrue(raw.startswith(b'GIF89a'))
@@ -164,6 +164,18 @@ class ProfileEdition(unittest.TestCase):
         self.assertLess(movie.index(b'moov'), movie.index(b'mdat'))
         self.assertIn(b'avc1', movie)
         self.assertIn(b'mp4a', movie)
+
+    def test_four_forms(self):
+        self.assertIn('@main/motion/forms.mp4)', MAIN)
+        self.assertIn('@main/motion/kinetic.gif)', MAIN)
+        film = (ROOT / 'motion/forms.mp4').read_bytes()
+        self.assertLess(len(film), 7000000)
+        self.assertEqual(film[4:8], b'ftyp')
+        self.assertLess(film.index(b'moov'), film.index(b'mdat'))
+        self.assertIn(b'avc1', film)
+        self.assertIn(b'mp4a', film)
+        for second in (0, 6, 12, 18):
+            self.assertIn(f'forms.mp4#t={second})', (ROOT / 'MOTION.md').read_text())
 
     def test_studio(self):
         gallery = (ROOT / 'ZOR.md').read_text()
@@ -180,9 +192,9 @@ class ProfileEdition(unittest.TestCase):
         page = (ROOT / 'MOTION.md').read_text()
         films = re.findall(r'@main/(motion/[a-z]+\.gif)', MAIN)
         self.assertEqual(len(set(films)), 14)
-        self.assertEqual(set(re.findall(r'\((motion/[a-z]+\.gif)\)', page)), set(films) | {'motion/reel.gif', 'motion/avenue.gif', 'motion/resonance.gif'})
+        self.assertEqual(set(re.findall(r'\((motion/[a-z]+\.gif)\)', page)), set(films) | {'motion/zor.gif', 'motion/reel.gif', 'motion/avenue.gif', 'motion/resonance.gif'})
         self.assertIn('/blob/main/MOTION.md)', MAIN)
-        self.assertLess(sum((ROOT / f).stat().st_size for f in films if f != 'motion/signature.gif'), 3500000)
+        self.assertLess(sum((ROOT / f).stat().st_size for f in films if f not in ('motion/signature.gif', 'motion/kinetic.gif')), 3500000)
         reel = (ROOT / 'motion/reel.gif').read_bytes()
         self.assertTrue(reel.startswith(b'GIF89a'))
         self.assertGreaterEqual(reel.count(bytes.fromhex('21f904')), 150)

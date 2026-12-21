@@ -38,7 +38,11 @@ I study computer science at KL University. I build [ZOR](#zor), run neural netwo
 
 ## ZOR
 
-![ZOR wordmark with a red light orbiting the O](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/zor.gif)
+![ZOR with five rotating chrome rings forming the O](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/kinetic.gif)
+
+**[▶ Four Forms](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/forms.mp4)** · 24 seconds · [Film chapters & source](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/MOTION.md#four-forms)
+
+I tried drawing the O in ZOR four ways. In the last one, five rings turn independently around a red core.
 
 [Sentinel](#sentinel) · [Sorzor](#sorzor) · [Music](#zor-music) · [AI](#zor-ai) · [Amaravati](#zor-amaravati)
 

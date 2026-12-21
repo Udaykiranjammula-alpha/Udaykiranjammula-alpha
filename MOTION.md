@@ -4,6 +4,29 @@
 
 [Profile](README.md) · [Text edition](NOTES.md) · [Project illustrations](ZOR.md)
 
+## Four Forms
+
+![Five nested rings turn between the Z and R](motion/kinetic.gif)
+
+**[Watch Four Forms](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/forms.mp4)** · [MP4 on GitHub](motion/forms.mp4) · 24 seconds · Stereo
+
+How far can I bend a circle before you stop reading it as an O? Each study has eight beats to answer.
+
+| Start | Look for |
+| --- | --- |
+| [00:00 · Iris](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/forms.mp4#t=0) | Forty-eight hoops turn in sequence. Follow the six red ones to see the pattern travel around the rim. |
+| [00:06 · Helix](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/forms.mp4#t=6) | A red strand winds between two silver ones. A small bead moves along it as the braid turns. |
+| [00:12 · Trefoil](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/forms.mp4#t=12) | Twelve strands follow a single knot. Watch the opening disappear when the knot turns edge-on. |
+| [00:18 · Orbit](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/forms.mp4#t=18) | Five rings tilt around a fixed center. Follow two neighboring beads and they travel in opposite directions. |
+
+### Inside the renderer
+
+The [C++ renderer](scripts/forms/forms.cpp) builds a mesh for every frame. At each pixel, a depth buffer decides which strand passes in front. The bright lines on the chrome come from calculating where the surface would reflect a studio light.
+
+The [score](scripts/forms/score.cjs) places each chord change on a cut. A short delay sends a quieter copy of each note to the opposite ear. The last shot loops back to its starting angle in six seconds, so it doubles as the wordmark above.
+
+To reproduce the [render](scripts/forms/render.sh), install g++, Node.js, FFmpeg with drawtext and libx264, fontconfig, Playfair Display and DejaVu Sans Mono. Run `bash scripts/forms/render.sh` from the repository root. It writes a 1080p master, the 720p web copy and the looping wordmark.
+
 ## Signal
 
 **[Play the film with sound](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/signal.mp4)** · [MP4 on GitHub](motion/signal.mp4) · 30 seconds
