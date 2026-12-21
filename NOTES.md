@@ -1,90 +1,122 @@
 # Jammula Uday Kiran
 
-[Engineering](#engineering) · [Project archive](#project-archive) · [Photography](#photography) · [Contact](#contact)
+**Engineering notes** · [Profile](https://github.com/Udaykiranjammula-alpha) · [Activity](ACTIVITY.md) · [Email](mailto:2500031243@kluniversity.in)
 
-I study computer science at **KL University** in India. I gave a neural network a second processor and watched it slow down. I gave an old phone a language model and got a working server. Those are my favorite kinds of experiments.
+[ESP32 timing](#esp32-timing) · [Next experiment](#next-experiment) · [Phone server](#phone-server) · [FileDNA](#filedna) · [Project archive](#project-archive)
 
-[Read my daily contribution calendar and monthly totals](ACTIVITY.md)
+## ESP32 timing
 
-## Engineering
+**Question.** How much work can a second board save when the entire network already fits on one ESP32?
 
-### 01  /  Can two ESP32s beat one?
+I used a 16-input, 16-hidden, 4-output network with INT8 weights and INT32 accumulators. The firmware generates a fixed input so the distributed result and the reference calculation see the same values.
 
-I split sixteen hidden neurons evenly between two boards. Each board had just eight neurons to compute. The catch was getting the results back in time.
+### What happens on the boards
 
-| What I timed | Elapsed |
-| --- | ---: |
-| Full inference on one board | **22 µs** |
-| Eight neurons on the remote board | 13 µs |
-| Radio round trip including remote work | **3,754 µs** |
+1. The first ESP32 computes hidden neurons 0–7.
+2. It starts the turnaround timer, then sends the input vector over ESP-NOW.
+3. The second ESP32 computes neurons 8–15 and sends the eight activations back along with its compute time.
+4. The first board combines both halves, computes the four outputs and runs the single-board reference.
+5. The firmware checks each output against the reference. The recorded run produced `151, 137, 153, 124` and passed the check.
 
-The round trip alone took **about 171 times as long** as running the whole network locally. On this model, I’d keep the math on one chip.
+[Coordinator loop](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator/blob/9f12e983cb3c81ba383a902309f3eb9dd08c22ed/ESP32_Master/ESP32_Master.ino#L391-L505) · [Worker firmware](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator/blob/9f12e983cb3c81ba383a902309f3eb9dd08c22ed/ESP32_Worker/ESP32_Worker.ino) · [Correctness check](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator/blob/9f12e983cb3c81ba383a902309f3eb9dd08c22ed/ESP32_Master/ESP32_Master.ino#L304-L326)
 
-**Inside the experiment · C++ and ESP-NOW**
+### Reading the measurements
 
-I used a 16 → 16 → 4 network with INT8 weights and INT32 accumulators. The first board computes neurons 0–7 while the second computes 8–15. The first board needs both halves before it can finish the output layer.
+| Timer | Recorded value | Scope |
+| --- | ---: | --- |
+| Single board | 22 µs | Entire reference inference |
+| Local hidden layer | 9 µs | Neurons 0–7 |
+| Remote hidden layer | 13 µs | Neurons 8–15 |
+| Turnaround | 3,754 µs | Send, remote work and wait for the result |
+| Output layer | 4 µs | Final four outputs after both halves arrive |
 
-The 13 µs worker measurement is already part of the 3,754 µs round trip. My next test would batch several inputs per transmission and measure throughput separately from response time.
+The **13 µs is inside the 3,754 µs interval**. Adding it again would count the same work twice. The coordinator also calls `delay(1)` while waiting, so the turnaround includes time spent waiting for the loop to notice the response.
 
-[Read the inference benchmark](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator/blob/main/benchmarks/benchmark-results.md) · [Separate matrix multiplication test](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator/blob/main/images/benchmark-result.png)
+At 22 µs per reference run, 170 runs would take 3,740 µs, leaving 14 µs. This comparison uses the recorded timings. It does not establish an average over repeated trials.
 
----
+[Inference benchmark and serial log](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator/blob/9f12e983cb3c81ba383a902309f3eb9dd08c22ed/benchmarks/benchmark-results.md) · [Separate matrix multiplication run](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator/blob/main/images/benchmark-result.png)
 
-### 02  /  A second life for a Redmi 7A
+## Next experiment
 
-I type a question into a browser on my laptop. A **Redmi 7A with 2 GB of RAM** generates the answer and sends it back across the room over Wi-Fi.
+**Proposed study.** Can a different execution order or a larger batch improve throughput without making the first answer too slow?
 
-The most useful setting turned out to be the thread count. Using all eight cores heated up the phone and slowed longer sessions. **Four threads** gave me steadier performance.
+The current firmware finishes the local half before it sends anything. I’d first change the order, keeping the model and inputs fixed.
 
-**Inside the phone · Termux, llama.cpp and Qwen**
+| Variant | What changes |
+| --- | --- |
+| Single board | Keep the reference computation as the baseline. |
+| Current split | Compute locally, send, then wait. |
+| Overlapped split | Send first, then compute locally while the worker runs. |
+| Batched split | Send multiple inputs per request within the packet size limit. |
 
-I ran Qwen2.5 0.5B Instruct with Q2_K quantization. With a 2,048-token context, I observed roughly 450–600 MB of total process memory. The phone serves both the browser interface and the inference API.
+For each variant, I’d verify every output, record timeouts separately and measure both first-result latency and completed inputs per second. I’d report the median and 95th percentile across repeated runs.
 
-[Open Uday AI ↗](https://github.com/Udaykiranjammula-alpha/uday-ai-local-server) · [Performance notes](https://github.com/Udaykiranjammula-alpha/uday-ai-local-server#15-performance-observations)
+The recorded local step takes only 9 µs. Even if I could hide every microsecond of it, that would save less than 1% of the measured turnaround. Batching is the more interesting test because it changes how many inputs share a radio exchange.
 
----
+## Phone server
 
-### 03  /  What survives a rename?
+**Question.** What can a Redmi 7A run while leaving enough memory for Android?
 
-A PDF renamed to `holiday.jpg` still carries its original bytes. I built **FileDNA** for Windows and Android to look past the filename, flag mismatched formats and find exact copies across folders.
+The phone hosts the model, the API and the browser interface. A laptop on the same Wi-Fi network sends the prompt and displays the response. The phone does the inference.
 
-**Inside a file · signatures, density and duplicates**
+| Setting | Configuration |
+| --- | --- |
+| Hardware | Redmi 7A, Snapdragon 439, 2 GB RAM |
+| Runtime | Termux and llama.cpp |
+| Model | Qwen2.5 0.5B Instruct |
+| Weight format | GGUF, Q2_K |
+| Context | 2,048 tokens |
+| Threads | 4 |
+| Observed process memory | Approximately 450–600 MB |
 
-A PDF typically begins with `25 50 44 46 2D`, the bytes for `%PDF-`. A JPEG starts with `FF D8`. A mismatch gives me a reason to inspect the file in hex.
+Using all eight cores led to thermal throttling in longer sessions. Four threads gave steadier performance on this phone. I’d compare repeated prompts at the same context length and track tokens per second over time before generalizing to other phones.
 
-The density view shows where the byte distribution changes. For duplicate detection, I care about a different question entirely — are the contents identical, byte for byte?
+[Uday AI](https://github.com/Udaykiranjammula-alpha/uday-ai-local-server) · [Defaults in the launch script](https://github.com/Udaykiranjammula-alpha/uday-ai-local-server/blob/bb6058e7ca0a2e0428258c9974f0dca1de28a525/server/start-server.sh#L11-L29) · [Reported observations](https://github.com/Udaykiranjammula-alpha/uday-ai-local-server#15-performance-observations)
 
-[Explore FileDNA ↗](https://github.com/Udaykiranjammula-alpha/file-dna) · [Releases](https://github.com/Udaykiranjammula-alpha/file-dna/releases)
+## FileDNA
+
+**Question.** How can a file inspector catch misleading extensions without flagging legitimate containers?
+
+The desktop engine reads up to 512 bytes and looks for known signatures at their expected offsets. It then compares the detected format with the extension. Some formats share containers, so a ZIP signature can be consistent with a Word document, a spreadsheet or an Android package.
+
+### Five small tests
+
+These results come from running the desktop engine’s signature and mismatch methods in isolation against synthetic files. Each sample contains only the listed bytes. This checks the decision logic, not full document validity.
+
+| Sample | Bytes in hex | Observed result |
+| --- | --- | --- |
+| `holiday.jpg` | `25 50 44 46 2D` | PDF signature, mismatch |
+| `report.docx` | `50 4B 03 04` | ZIP container, compatible |
+| `holiday.png` | `50 4B 03 04` | ZIP container, mismatch |
+| `unknown.bin` | `78` | Unknown signature |
+| `empty.pdf` | Empty | No bytes to inspect |
+
+The last two cases matter. The engine can return `mismatch: false` when it lacks enough evidence to identify a file. A caller needs to check `detected` before treating that result as a confirmed match.
+
+[FileDNA](https://github.com/Udaykiranjammula-alpha/file-dna) · [Signature reader](https://github.com/Udaykiranjammula-alpha/file-dna/blob/dae12a96b268c2cfb8f2ae2d9a0501db208146ca/electron/services/forensic-engine.js#L133-L190) · [Extension rules](https://github.com/Udaykiranjammula-alpha/file-dna/blob/dae12a96b268c2cfb8f2ae2d9a0501db208146ca/electron/services/forensic-engine.js#L205-L251) · [Inspector screenshot](https://github.com/Udaykiranjammula-alpha/file-dna/blob/main/docs/screenshots/filedna-inspector-forensics.png)
 
 ## Project archive
 
-**One phone, three more experiments**
+**The Redmi home lab**  
+The same phone has a battery, a camera and Wi-Fi. I’ve explored three other uses for it.
 
-I kept coming back to the Redmi 7A. A battery, a camera and a Wi-Fi radio make a surprisingly versatile home lab.
-
-- [Home server](https://github.com/Udaykiranjammula-alpha/Redmi-7A-Turned-Home-Server-AdBlocker) — Filter DNS requests for devices on a home network.
+- [Home server](https://github.com/Udaykiranjammula-alpha/Redmi-7A-Turned-Home-Server-AdBlocker) — Filter DNS requests across a home network with AdGuard Home.
 - [Private vault](https://github.com/Udaykiranjammula-alpha/Redmi-7A-Private-Cloud-Syncthing-Vault) — Keep folders in sync between devices with Syncthing.
-- [Camera node](https://github.com/Udaykiranjammula-alpha/Redmi-7A-AI-Smart-Security-Camera) — Turn the phone’s camera into a motion alert system.
+- [Camera node](https://github.com/Udaykiranjammula-alpha/Redmi-7A-AI-Smart-Security-Camera) — Send motion alerts to Telegram.
 
-**Desktop, web and campus**
+**Desktop and application development**
 
-| Project | What I built |
-| --- | --- |
-| [TITAN](https://github.com/Udaykiranjammula-alpha/titan-monitor-ultimate) | Local Windows hardware diagnostics with Electron, React and SQLite |
-| [Uday OS](https://github.com/Udaykiranjammula-alpha/uday-os) | An interactive portfolio presented as a phone interface |
-| [Campus portal](https://github.com/Udaykiranjammula-alpha/STUDENT-GRIEVANCE-REDRESSAL-SYSTEM-SGRS-using-python) | A Python workflow for tracking student grievances |
-| [Loan engine](https://github.com/Udaykiranjammula-alpha/Banking-Loan-Management-System-using-c) | Interest and repayment calculations in C |
-
-[Browse all repositories ↗](https://github.com/Udaykiranjammula-alpha?tab=repositories)
+- [TITAN](https://github.com/Udaykiranjammula-alpha/titan-monitor-ultimate) — Track Windows resource usage, review history in SQLite and set alerts for sustained load.
+- [Uday OS](https://github.com/Udaykiranjammula-alpha/uday-os) — Explore a portfolio through a simulated phone interface.
+- [Campus grievance portal](https://github.com/Udaykiranjammula-alpha/STUDENT-GRIEVANCE-REDRESSAL-SYSTEM-SGRS-using-python) — Give students a tracking ID and let staff assign and resolve cases in Python.
+- [Banking and loans](https://github.com/Udaykiranjammula-alpha/Banking-Loan-Management-System-using-c) — Calculate repayments and keep a linked list of transactions in C11.
 
 ## Photography
 
-**Lens of Uday**  ·  Gaddamunugu, India
-
-The road, fields and changing skies of Gaddamunugu. I built a [photographic archive](https://github.com/Udaykiranjammula-alpha/lens_of_uday) with a Three.js gallery so you can walk through the collection.
+[**Lens of Uday**](https://github.com/Udaykiranjammula-alpha/lens_of_uday) is a photographic archive of Gaddamunugu. The Three.js gallery keeps the core collection local, so a slow photo feed doesn’t block the exhibition.
 
 ## Contact
 
-I’m open to **systems engineering internships** and collaborations in embedded computing and local AI. If you’re running a model on unusual hardware, I’d love to hear what you got working.
+I’m interested in embedded software internships and collaborations on local inference, measurement and hardware diagnostics.
 
-[2500031243@kluniversity.in](mailto:2500031243@kluniversity.in) · [Back to engineering ↑](#engineering)
+[2500031243@kluniversity.in](mailto:2500031243@kluniversity.in) · [Back to the profile](https://github.com/Udaykiranjammula-alpha)

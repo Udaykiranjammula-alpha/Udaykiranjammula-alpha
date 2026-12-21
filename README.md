@@ -2,11 +2,93 @@
 
 # Jammula Uday Kiran
 
-**Computer Science · KL University · Guntur, India**
+**B.Tech Computer Science · KL University · Guntur, India**
 
-I write software for small machines. I’ve split a neural network between two ESP32s, turned an old phone into an AI server and built a tool that looks inside files.
+I build systems for hardware I already have. An old Redmi became a language model server. On two ESP32 boards, I found that waiting for eight numbers to come back over the radio took longer than running the entire neural network locally.
 
-[Portrait](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/mobile/portrait.jpg) · [Email me](mailto:2500031243@kluniversity.in) · [Projects](https://github.com/Udaykiranjammula-alpha?tab=repositories) · [Illustrated challenges](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/EXHIBIT.md)
+I’m looking for **embedded software and systems engineering internships**. I’m especially interested in measuring where time, memory and power go on small devices.
+
+[Email me](mailto:2500031243@kluniversity.in) · [Engineering notes](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md) · [GitHub activity](#github-activity) · [All repositories](https://github.com/Udaykiranjammula-alpha?tab=repositories)
+
+## Selected work
+
+### [01 · Distributed inference on ESP32](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator)
+
+![Two ESP32 boards exchanging data](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/chips.jpg)
+
+**Would a second processor make the model faster?** I wrote a small INT8 neural network in C++ and split its 16 hidden neurons evenly across two boards. I also ran the whole network on one board so I could check both speed and correctness.
+
+All four outputs matched. The timing surprised me.
+
+| Measured step | Time |
+| --- | ---: |
+| Full inference on one ESP32 | **22 µs** |
+| Eight neurons on the remote board | 13 µs |
+| Send request and receive result | **3,754 µs** |
+
+That 3,754 µs already includes the remote computation. The wait was long enough for **170 complete local runs**. For a single input, I’d keep this model on one chip. The next question is how many inputs I’d need to send together to make the second board worthwhile.
+
+[Read the timing code](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator/blob/9f12e983cb3c81ba383a902309f3eb9dd08c22ed/ESP32_Master/ESP32_Master.ino#L410-L458) · [Check the serial log](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator/blob/9f12e983cb3c81ba383a902309f3eb9dd08c22ed/benchmarks/benchmark-results.md) · [See the comparison](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/assets/race.svg)
+
+### [02 · Uday AI on a Redmi 7A](https://github.com/Udaykiranjammula-alpha/uday-ai-local-server)
+
+![On-device language model](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/phone.jpg)
+
+**Can a phone with 2 GB of RAM serve a language model to a laptop?** I run the model and web server on the phone. The laptop only needs a browser and a connection to the same Wi-Fi network.
+
+I used **Qwen2.5 0.5B Instruct** with llama.cpp in Termux. With Q2_K weights and a 2,048-token context, I observed roughly **450–600 MB** of process memory.
+
+The harder limit was heat. All eight cores could work on a reply, but the phone slowed down during longer sessions. I made **four threads** the default for steadier performance.
+
+[Inspect the launch settings](https://github.com/Udaykiranjammula-alpha/uday-ai-local-server/blob/bb6058e7ca0a2e0428258c9974f0dca1de28a525/server/start-server.sh#L11-L29) · [Read the observations](https://github.com/Udaykiranjammula-alpha/uday-ai-local-server#15-performance-observations) · [Follow a prompt](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/assets/flow.svg)
+
+### [03 · FileDNA for Windows and Android](https://github.com/Udaykiranjammula-alpha/file-dna)
+
+![FileDNA fingerprint illustration](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/files.jpg)
+
+**When should a file inspector warn you?** A PDF renamed to `holiday.jpg` is a straightforward mismatch. A Word document that starts with ZIP bytes is a more interesting case.
+
+The desktop inspector reads up to 512 bytes and checks known signatures. It also knows which extensions can share a container. Here’s how the same four bytes lead to two different decisions.
+
+| Filename | Opening bytes | Decision |
+| --- | --- | --- |
+| `report.docx` | `50 4B 03 04` | Compatible |
+| `holiday.png` | `50 4B 03 04` | Flag mismatch |
+
+A Word document can use a ZIP container. The header alone can’t tell me whether the document inside is valid. FileDNA keeps the hex view available so I can look closer.
+
+[Read the matching rules](https://github.com/Udaykiranjammula-alpha/file-dna/blob/dae12a96b268c2cfb8f2ae2d9a0501db208146ca/electron/services/forensic-engine.js#L205-L251) · [See the inspector](https://github.com/Udaykiranjammula-alpha/file-dna/blob/main/docs/screenshots/filedna-inspector-forensics.png) · [Five test cases](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#filedna)
+
+## What I want to measure next
+
+**When does splitting inference across boards pay off?** I’d start by comparing the current firmware with a version that sends the input before computing the local half. Then I’d vary the batch size and record both the time to the first result and the number of results per second.
+
+[Read the experiment plan](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#next-experiment) · [Try the three engineering challenges](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/EXHIBIT.md)
+
+## More projects
+
+**The Redmi home lab**  
+The same phone has a battery, a camera and Wi-Fi. I’ve explored three other uses for it.
+
+- [Home server](https://github.com/Udaykiranjammula-alpha/Redmi-7A-Turned-Home-Server-AdBlocker) — Filter DNS requests across a home network with AdGuard Home.
+- [Private vault](https://github.com/Udaykiranjammula-alpha/Redmi-7A-Private-Cloud-Syncthing-Vault) — Keep folders in sync between devices with Syncthing.
+- [Camera node](https://github.com/Udaykiranjammula-alpha/Redmi-7A-AI-Smart-Security-Camera) — Send motion alerts to Telegram.
+
+**Desktop and application development**
+
+- [TITAN](https://github.com/Udaykiranjammula-alpha/titan-monitor-ultimate) — Track Windows resource usage, review history in SQLite and set alerts for sustained load.
+- [Uday OS](https://github.com/Udaykiranjammula-alpha/uday-os) — Explore a portfolio through a simulated phone interface.
+- [Campus grievance portal](https://github.com/Udaykiranjammula-alpha/STUDENT-GRIEVANCE-REDRESSAL-SYSTEM-SGRS-using-python) — Give students a tracking ID and let staff assign and resolve cases in Python.
+- [Banking and loans](https://github.com/Udaykiranjammula-alpha/Banking-Loan-Management-System-using-c) — Calculate repayments and keep a linked list of transactions in C11.
+
+## Tools I use
+
+| Area | Tools |
+| --- | --- |
+| Firmware and timing | C, C++, ESP32, ESP-NOW |
+| Local inference | Linux, Android, Termux, llama.cpp |
+| Desktop and web | TypeScript, React, Electron, SQLite |
+| Automation and testing | Python, GitHub Actions |
 
 ## GitHub activity
 
@@ -51,89 +133,14 @@ Updated 21 Dec 2026 at 15:28 IST. Checked hourly. The latest day may be incomple
 
 [Daily counts and monthly totals](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/ACTIVITY.md) · [Refresh history](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/actions/workflows/update-contributions.yml)
 
-## Selected engineering
-
-![Two ESP32 boards exchanging data](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/chips.jpg)
-
-### 01 · Distributed inference on ESP32
-
-**One board finished first.** I split a hidden layer of 16 neurons between two ESP32s. Each handled eight neurons quickly, but getting the second result back over ESP-NOW took longer than running the full model locally.
-
-Measurement | Time
----|---:
-Full model on one board | 22 µs
-Local half of the hidden layer | 9 µs
-Remote half of the hidden layer | 13 µs
-Round trip including remote work | 3,754 µs
-
-There was time for **170 complete local runs** while the first board waited for the reply. I’d test batching several inputs per transmission next.
-
-[Source code](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator) · [Benchmark log](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator/blob/main/benchmarks/benchmark-results.md) · [Timing animation](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/assets/race.svg)
-
----
-
-![On-device language model](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/phone.jpg)
-
-### 02 · Uday AI on a Redmi 7A
-
-I type a prompt on my laptop. A **2 GB Android phone** generates the reply and streams it back over Wi-Fi.
-
-- **Runtime** · Termux and llama.cpp
-- **Model** · Qwen2.5 0.5B Instruct, Q2_K
-- **Context** · 2,048 tokens
-- **Observed process memory** · 450–600 MB
-
-Four threads gave me steadier replies in long sessions. With all eight cores busy, the phone heated up and slowed down.
-
-[Server project](https://github.com/Udaykiranjammula-alpha/uday-ai-local-server) · [Launch script](https://github.com/Udaykiranjammula-alpha/uday-ai-local-server/blob/main/server/start-server.sh) · [Request flow](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/assets/flow.svg)
-
----
-
-![FileDNA fingerprint illustration](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/files.jpg)
-
-### 03 · FileDNA for Windows and Android
-
-Rename a PDF to `holiday.jpg` and its first five bytes still spell `%PDF-`. I built FileDNA to flag mismatches like this, inspect byte patterns and find identical files across folders.
-
-Format | Opening bytes
----|---
-PDF | `25 50 44 46 2D`
-JPEG | `FF D8`
-PNG | `89 50 4E 47` …
-
-A signature gives me a starting point. To verify a duplicate, I compare the contents byte for byte.
-
-[FileDNA](https://github.com/Udaykiranjammula-alpha/file-dna) · [Inspector screenshot](https://github.com/Udaykiranjammula-alpha/file-dna/blob/main/docs/screenshots/filedna-inspector-forensics.png) · [Inspection code](https://github.com/Udaykiranjammula-alpha/file-dna/blob/main/electron/services/forensic-engine.js)
-
-## Tools I use
-
-- **Embedded** · C, C++, ESP32, INT8 inference, ESP-NOW
-- **Local AI** · Android, Termux, Linux, llama.cpp
-- **Applications** · Python, TypeScript, React, Electron, SQLite
-
-## Project archive
-
-### One phone, three more experiments
-
-- [Home server](https://github.com/Udaykiranjammula-alpha/Redmi-7A-Turned-Home-Server-AdBlocker) · Network-wide DNS filtering
-- [Private vault](https://github.com/Udaykiranjammula-alpha/Redmi-7A-Private-Cloud-Syncthing-Vault) · Peer-to-peer file sync with Syncthing
-- [Camera node](https://github.com/Udaykiranjammula-alpha/Redmi-7A-AI-Smart-Security-Camera) · Motion alerts through Telegram
-
-### Desktop, web and campus
-
-- [TITAN](https://github.com/Udaykiranjammula-alpha/titan-monitor-ultimate) · Windows diagnostics and performance monitoring
-- [Uday OS](https://github.com/Udaykiranjammula-alpha/uday-os) · A portfolio inside a phone interface
-- [Campus portal](https://github.com/Udaykiranjammula-alpha/STUDENT-GRIEVANCE-REDRESSAL-SYSTEM-SGRS-using-python) · Tracking student grievances in Python
-- [Loan engine](https://github.com/Udaykiranjammula-alpha/Banking-Loan-Management-System-using-c) · Interest and repayment schedules in C
-
 ## Lens of Uday
 
 ![A road, fields and changing skies in Gaddamunugu](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/gallery.jpg)
 
-I photograph the changing light over **Gaddamunugu, India**. I built a [Three.js photo archive](https://github.com/Udaykiranjammula-alpha/lens_of_uday) to bring those photographs together.
+I photograph the changing light over Gaddamunugu, India. For [Lens of Uday](https://github.com/Udaykiranjammula-alpha/lens_of_uday), I built a Three.js gallery that keeps the photographs, fonts and rendering library together. The main collection still works without a connection to the live photo feed.
 
 ## Get in touch
 
-I’m open to **systems engineering internships** and collaborations in embedded computing and local AI.
+If you’re hiring an intern or testing a model on unusual hardware, I’d love to hear what you’re building. Tell me which device you’re using and where it starts to struggle.
 
-[2500031243@kluniversity.in](mailto:2500031243@kluniversity.in) · [Technical notes](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md)
+[2500031243@kluniversity.in](mailto:2500031243@kluniversity.in) · [Technical notes](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md) · [Portrait](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/mobile/portrait.jpg)
