@@ -110,6 +110,9 @@ class ProfileEdition(unittest.TestCase):
         self.assertIn('/mobile/cover.jpg)', intro)
         self.assertIn(headline(data), intro)
         self.assertIn('170 local runs', intro)
+        self.assertIn('/motion/weeks.gif?', intro)
+        for option in ('faster-worker', 'wait-loop', 'batch-size'):
+            self.assertIn('NOTES.md#' + option, intro)
         sample = dict(data, days=[dict(d, count=2) for d in data['days']])
         self.assertIn('730 contributions', headline(sample))
         self.assertIn('14 in the last 7 days', headline(sample))
@@ -126,7 +129,7 @@ class ProfileEdition(unittest.TestCase):
 
     def test_reading_paths(self):
         for anchor in re.findall(r'\]\(#([^)]+)\)', MAIN):
-            self.assertIn('## ' + anchor.replace('-', ' '), MAIN.lower())
+            self.assertRegex(MAIN.lower(), r'(?m)^#{1,3} ' + re.escape(anchor.replace('-', ' ')) + r'$')
         for anchor in re.findall(r'NOTES.md#([^)]+)', MAIN):
             self.assertIn('## ' + anchor.replace('-', ' '), NOTES.lower())
         self.assertIn('simulated readings', NOTES)

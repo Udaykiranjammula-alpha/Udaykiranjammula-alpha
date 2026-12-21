@@ -4,19 +4,31 @@
 
 **Embedded systems · Local AI · Guntur, India**
 
-I build [ZOR](#zor) and study computer science at KL University. I’m looking for an embedded software or systems internship. [Email me](mailto:2500031243@kluniversity.in)
+I study computer science at KL University. I build [ZOR](#zor), run neural networks on microcontrollers and turn old phones into servers. I’m looking for an **embedded software or systems internship**. [Email me](mailto:2500031243@kluniversity.in)
 
-[ZOR Gallery · 5 projects](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/ZOR.md) · [Engineering notes](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md) · [Heatmap](#twelve-weeks-of-code)
+[ZOR Gallery · 5 projects](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/ZOR.md) · [Engineering notes](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md) · [Code index](#where-to-start-in-the-code)
 
 <!-- headline:start -->
 **834 contributions** in 365 days · [113 in the last 7 days](#twelve-weeks-of-code) · 7/7 days active
 <!-- headline:end -->
 
-> **I added a second processor. My neural network got slower.**
+> **I gave a neural network a second processor. It got slower.**
 >
-> One ESP32 ran the whole model in **22 µs**. Sending half the work to another board and waiting for its reply took **3,754 µs**. That’s enough time for **170 local runs**.
+> In one test, an ESP32 ran my model in **22 µs**. The round trip to a second board took **3,754 µs**, enough time for **170 local runs**.
 >
-> [Check the math](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#replay-the-timing) · [See the hardware](#selected-work)
+> **What would you change first?** [Speed up the worker](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#faster-worker) · [Change the wait loop](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#wait-loop) · [Batch inputs](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#batch-size)
+
+## Twelve weeks of code
+
+<!-- pulse:start -->
+**805 contributions** across **53 active days** · [Full year](#github-activity)
+
+![Each column shows seven days of GitHub contributions, starting with the oldest on the left](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/weeks.gif?v=202612211604)
+
+**Last 7 days** · 113 contributions, compared with 93 the week before. The busiest column was **24 Nov – 30 Nov** with **157**.
+
+[Open animation](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/motion/weeks.gif) · [Daily counts](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/ACTIVITY.md) · Snapshot 21 Dec, 16:04 IST. Checked hourly. Today is partial.
+<!-- pulse:end -->
 
 ## ZOR
 
@@ -36,7 +48,7 @@ A game stutters. By the time I open a monitor, the spike is gone. Sentinel keeps
 
 ![Simulated CPU load reaches 90% twice. Only the second interval lasts long enough to raise a warning.](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/sentinel.gif)
 
-**Two peaks, one warning.** In this simulation both peaks hit 90% CPU. The first lasts two seconds. The second stays above the 85% threshold for 15 seconds and triggers a warning. Load has to fall to 80% or below to clear it. That gap keeps the alert from flickering around 85%.
+**Two peaks, one warning.** Both simulated peaks reach 90% CPU. Only the second stays above 85% for 15 seconds. The warning clears at 80% or below, so it won’t flicker near the threshold.
 
 [Explore Sentinel in 3D](https://udaykiranjammula-alpha.github.io/ZOR-SENTINEL/) · [Trace the alert](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#zor-sentinel) · [Dashboard](https://github.com/Udaykiranjammula-alpha/ZOR-SENTINEL#visual-showcase)
 
@@ -46,9 +58,7 @@ A game stutters. By the time I open a monitor, the spike is gone. Sentinel keeps
 
 **[Sorzor](https://github.com/Udaykiranjammula-alpha/sorzor) · Android voice assistant**
 
-A single knock on the desk can be louder than my voice. In wake mode, Sorzor estimates the background level from four microphone readings. It then looks for **four consecutive readings** above an adaptive threshold before treating the sound as speech. Recognizing “Hey Zor” is a separate step.
-
-Once the assistant starts a task, the floating panel shows its progress and keeps **Stop** within reach.
+A knock on the desk can be louder than my voice. Sorzor samples the room, then waits for **four consecutive readings** above its noise threshold before checking for “Hey Zor”. A floating panel shows each task in progress and keeps **Stop** within reach.
 
 [Work through the microphone example](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#sorzor) · [Read the Kotlin code](https://github.com/Udaykiranjammula-alpha/sorzor/blob/60662768e47f0152a65659820f4651d78e07c23a/app/src/main/java/com/uday/phoneai/service/VoiceInputHelper.kt#L64-L90)
 
@@ -58,9 +68,7 @@ Once the assistant starts a task, the floating panel shows its progress and keep
 
 **Android · Kotlin · Adapted from Echo Music**
 
-I’m working on the moment you leave the player to find another song. You might want to look through a playlist, check a lyric or browse tracks stored on the phone. The current song should keep playing until you choose another.
-
-The player supports background playback, local files and synchronized lyrics. My design test is simple. **Can I get back to the line I’m hearing with one hand?**
+**Can I get back to the lyric I’m hearing with one hand?** I’m testing that transition across local playback, the library and synchronized lyrics. The music should keep playing while I browse.
 
 [See the playback test](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#zor-music)
 
@@ -70,9 +78,7 @@ The player supports background playback, local files and synchronized lyrics. My
 
 **Model comparison · Voice and text · Code execution**
 
-Which model feels faster when I’m writing code? I send the same prompt to two models and watch their answers stream side by side. **Time to first token** tells me how long I stare at a blank screen. **Tokens per second** tells me how quickly the rest arrives.
-
-For a short question, I care about the first pause. For a long code change, I care about how soon I can run a passing test.
+I send the same prompt to two models. One may start writing first while the other finishes sooner. I track both time to first token and tokens per second. For code, I also want to know **which answer passes the tests first**.
 
 [Try the comparison prompt](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#zor-ai)
 
@@ -82,25 +88,13 @@ For a short question, I care about the first pause. For a long code change, I ca
 
 **Playable city prototype · Three.js · Rapier**
 
-I’m building a city inspired by Andhra Pradesh, starting with what a street feels like on foot. A road that looks wide enough from above can feel cramped when the camera follows a player past a parked vehicle.
-
-Three.js draws the street. Rapier handles movement and collisions. I test both together by walking a route, driving it and getting out near a wall. **Can I walk away without the camera or the character slipping through the geometry?**
+I’m building a city inspired by Andhra Pradesh. My street test starts on foot, continues behind the wheel and ends parked beside a wall. The tricky part is getting out. Rapier needs to place the player on open ground while the Three.js camera finds a clear view.
 
 [Read the movement checks](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#zor-amaravati)
 
-## Twelve weeks of code
-
-<!-- pulse:start -->
-**805 contributions** across **53 active days** · [Full year](#github-activity)
-
-![Each column shows seven days of GitHub contributions, starting with the oldest on the left](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/weeks.gif?v=202612211604)
-
-**Last 7 days** · 113 contributions, compared with 93 the week before. The busiest column was **24 Nov – 30 Nov** with **157**.
-
-[Open animation](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/motion/weeks.gif) · [Daily counts](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/ACTIVITY.md) · Snapshot 21 Dec, 16:04 IST. Checked hourly. Today is partial.
-<!-- pulse:end -->
-
 ## Selected work
+
+[ESP32 timing](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#esp32-timing) · [Phone server](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#phone-server) · [FileDNA](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#filedna)
 
 ### [01 · Distributed inference on ESP32](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator)
 
@@ -120,7 +114,7 @@ Both versions returned `151, 137, 153, 124`. Here’s what I measured in that ru
 | Eight neurons on the remote board | 13 µs |
 | Send request and receive result | **3,754 µs** |
 
-That 3,754 µs already includes the remote computation. The wait was long enough for **170 complete local runs**. For a single input, I’d keep this model on one chip. The next question is how many inputs I’d need to send together to make the second board worthwhile.
+The 13 µs of worker computation is already inside the round trip. For a single input I’d keep this model on one chip. [Replay the timing in Python](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#replay-the-timing).
 
 [Read the timing code](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator/blob/9f12e983cb3c81ba383a902309f3eb9dd08c22ed/ESP32_Master/ESP32_Master.ino#L410-L458) · [Check the serial log](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator/blob/9f12e983cb3c81ba383a902309f3eb9dd08c22ed/benchmarks/benchmark-results.md) · [See the comparison](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/assets/race.svg)
 
@@ -161,7 +155,7 @@ A Word document can use a ZIP container. The header alone can’t tell me whethe
 
 ## What I want to measure next
 
-**When does splitting inference across boards pay off?** I’d start by comparing the current firmware with a version that sends the input before computing the local half. Then I’d vary the batch size and record both the time to the first result and the number of results per second.
+**How long does the reply sit unread?** I’d timestamp the receive callback and the moment the waiting loop notices the reply. The difference would tell me how much time I could save by changing the loop.
 
 [Read the experiment plan](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#next-experiment) · [Try the three engineering challenges](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/EXHIBIT.md)
 
@@ -247,3 +241,5 @@ I photograph the changing light over Gaddamunugu, India. For [Lens of Uday](http
 If you’re hiring an intern or testing a model on unusual hardware, I’d love to hear what you’re building. Tell me which device you’re using and where it starts to struggle.
 
 [2500031243@kluniversity.in](mailto:2500031243@kluniversity.in) · [Technical notes](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md) · [Portrait](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/mobile/portrait.jpg)
+
+[Back to the top](#jammula-uday-kiran) · [ZOR](#zor) · [Activity](#github-activity)

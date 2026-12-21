@@ -133,6 +133,40 @@ print(f"{outside_compute} µs outside the worker computation")
 
 [Check the original benchmark](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator/blob/9f12e983cb3c81ba383a902309f3eb9dd08c22ed/benchmarks/benchmark-results.md) · [Read the next experiment](#next-experiment)
 
+## What would you change first?
+
+The measured round trip was 3,754 µs. Here are three ways to investigate it. Only the original timings were measured. The alternatives below are predictions and proposed tests.
+
+### Faster worker
+
+**At most 13 µs saved under fixed conditions.** Even if the worker returned an answer without spending any time on arithmetic, the rest of the round trip would still take 3,741 µs. I’d leave the math alone for this model.
+
+[Reproduce the calculation](#replay-the-timing) · [Try the wait loop](#wait-loop)
+
+### Wait loop
+
+**This is the first change I’d investigate.** The coordinator calls `delay(1)` while polling. If a reply arrives during a pause, the coordinator may only notice it on the next check.
+
+I’d collect three timestamps on the coordinator’s clock so the boards never need to synchronize clocks.
+
+| Timestamp | Event |
+| --- | --- |
+| A | Just before sending the request |
+| B | Receive callback starts for the matching reply |
+| C | Waiting task consumes the reply |
+
+**C − B** isolates the delay between receipt and use. **B − A** still includes transmission, remote computation and callback scheduling. I’d compare polling with a task notification and check both the median and the slowest 1% of replies.
+
+[Read the coordinator loop](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator/blob/9f12e983cb3c81ba383a902309f3eb9dd08c22ed/ESP32_Master/ESP32_Master.ino#L410-L458) · [Try batching](#batch-size)
+
+### Batch size
+
+**Batching can improve throughput while making the first result slower.** With a stream of inputs I’d try batches of 1, 2, 4 and 8 where the packet allows it. The first input waits for the others to arrive, so I’d start timing as soon as that input becomes available.
+
+I’d compare completed predictions per second and first-result latency against one board processing the same input stream. A dropped reply counts as a timeout. A wrong answer fails the run.
+
+[Compare the variants](#next-experiment) · [Return to the profile](README.md)
+
 ## Next experiment
 
 **Proposed study.** Can a different execution order or a larger batch improve throughput without making the first answer too slow?
