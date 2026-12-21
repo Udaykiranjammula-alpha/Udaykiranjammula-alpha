@@ -1,10 +1,10 @@
-<img src="edition/cover.webp" width="100%" alt="Jammula Uday Kiran · Computer science at KL University, India. Embedded systems, local AI and file analysis. C, C++, Python, TypeScript and Linux.">
+<img src="edition/cover.webp" width="100%" alt="Jammula Uday Kiran · Computer science at KL University, India. Three experiments in embedded AI, local inference and file analysis.">
 
 **[Text edition](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md)** · [Projects](https://github.com/Udaykiranjammula-alpha?tab=repositories) · [Email](mailto:2500031243@kluniversity.in)
 
-<a href="https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator#benchmark-results"><img src="edition/radio.webp" width="100%" alt="ESP32 benchmark. One board ran inference in 22 µs. The wireless round trip including remote computation took 3,754 µs. Open the results."></a>
+<a href="https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator#benchmark-results"><img src="edition/radio.webp" width="100%" alt="ESP32 benchmark. The two groups of eight neurons took 9 and 13 µs. One board ran full inference in 22 µs. The wireless round trip including remote computation took 3,754 µs. Open the results."></a>
 
-<a href="https://github.com/Udaykiranjammula-alpha/uday-ai-local-server"><img src="edition/pocket.webp" width="100%" alt="Uday AI. A Redmi 7A serves Qwen on 2 GB of RAM. Four threads gave steadier performance than eight. Open the server project."></a>
+<a href="https://github.com/Udaykiranjammula-alpha/uday-ai-local-server"><img src="edition/pocket.webp" width="100%" alt="Uday AI. Qwen used 450–600 MB of a Redmi 7A’s 2 GB of RAM at a 2,048-token context. Four threads gave steadier performance than eight. Open the server project."></a>
 
 <a href="https://github.com/Udaykiranjammula-alpha/file-dna"><img src="edition/filedna.webp" width="100%" alt="FileDNA for Windows and Android. A PDF starts with 25 50 44 46 2D, even if renamed to holiday.jpg. Explore the project."></a>
 
