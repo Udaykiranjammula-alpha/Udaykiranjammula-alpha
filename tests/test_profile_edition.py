@@ -80,12 +80,26 @@ class ProfileEdition(unittest.TestCase):
         urls = [url for url in urls if '/motion/' not in url]
         self.assertEqual(len(urls), 11)
         banners = {'sentinel.gif', 'sorzor.gif', 'music.gif', 'ai.gif', 'amaravati.gif'}
+        import runpy, json
+        data = json.loads((ROOT / "data/contributions.json").read_text())
+        orbit = runpy.run_path(str(ROOT / "scripts/activity.py"))["orbit_name"](data)
+        covers = {"chips.gif", "phone.gif", "files.gif", orbit}
+        self.assertTrue(covers <= {url.split("/")[-1] for url in urls})
+        cover_bytes = 0
         self.assertTrue(banners <= {url.split('/')[-1] for url in urls})
         total = art_bytes = 0
         for url in urls:
             prefix = 'https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/'
             self.assertTrue(url.startswith(prefix))
             name = url[len(prefix):].split('?')[0]
+            if name in covers:
+                raw = (ROOT / "mobile" / name).read_bytes()
+                self.assertTrue(raw.startswith(b"GIF89a"))
+                self.assertIn(b"NETSCAPE2.0", raw)
+                self.assertEqual(int.from_bytes(raw[6:8], "little"), 720)
+                self.assertGreaterEqual(raw.count(bytes.fromhex("21f904")), 150)
+                cover_bytes += len(raw)
+                continue
             self.assertRegex(name, r'^[a-z]+\.(jpg|png|gif)$')
             raw = (ROOT / 'mobile' / name).read_bytes()
             if name in banners:
@@ -97,6 +111,7 @@ class ProfileEdition(unittest.TestCase):
             else:
                 self.assertTrue(raw.startswith(bytes.fromhex('89504e470d0a1a0a' if name.endswith('.png') else 'ffd8ff')))
                 total += len(raw)
+        self.assertLess(cover_bytes, 6300000)
         self.assertLess(art_bytes, 7000000)
         self.assertLess(total, 1200000)
 

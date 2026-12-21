@@ -1,5 +1,6 @@
 """Build the calendar and its accessible daily ledger from the same public snapshot."""
 import json
+import hashlib
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from collections import Counter
@@ -94,6 +95,12 @@ def build(data):
     return output,'\n\n'.join(page)+'\n'
 
 
+def orbit_name(data):
+    series = [(d.isoformat(), n) for d, n in calendar(data)[-90:]]
+    key = hashlib.sha256(json.dumps(series).encode()).hexdigest()[:16]
+    return f"orbit-{key}.gif"
+
+
 def mobile_summary(data):
     days = calendar(data)
     stamp = datetime.fromisoformat(data['fetched_at'].replace('Z','+00:00')).astimezone(IST)
@@ -128,7 +135,7 @@ def mobile_summary(data):
         f"Last 30 days | {sum(n for _,n in days[-30:])}",
         f"{last:%B} so far | {sum(n for d,n in days if d.month==last.month and d.year==last.year)}",
         '', '### Last 90 days','', '[Open the 90-day chart](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/mobile/orbit.png)', '',
-        f"![One ray per day, clockwise from the top]({raw}orbit.png?v={version})",
+        f"![A light traces 90 daily contributions clockwise from the top]({raw}{orbit_name(data)})",
         '',
         f"**{sum(n for _,n in days[-90:])} contributions** on **{sum(n>0 for _,n in days[-90:])} days**. Longer rays represent more activity.",
         '',

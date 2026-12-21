@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["README.md", ".github/workflows/update-contributions.yml", "scripts/activity.py", "scripts/motion.mjs", "scripts/render_orbit.py", "scripts/fetch_contributions.py"]
+    paths: ["README.md", ".github/workflows/update-contributions.yml", "scripts/activity.py", "scripts/motion.mjs", "scripts/render_orbit.py", "scripts/bench/**", "scripts/fetch_contributions.py"]
 
 concurrency:
   group: update-contributions
@@ -37,6 +37,7 @@ jobs:
           for name in activity orbit; do
             rsvg-convert --width 960 "assets/$name.svg" -o "mobile/$name.png"
           done
+      - run: bash scripts/bench/render.sh --calendar
       - run: node scripts/motion.mjs --calendar
       - run: python tests/test_profile_edition.py
       - name: Commit generated updates when changed
@@ -45,12 +46,12 @@ jobs:
             echo "Contribution counts unchanged."
             exit 0
           fi
-          if git diff --quiet -- data/contributions.json assets/contrib-heatmap.svg assets/orbit.svg assets/activity.svg ACTIVITY.md mobile/activity.png mobile/orbit.png motion/weeks.gif README.md; then
+          if git diff --quiet -- data/contributions.json assets/contrib-heatmap.svg assets/orbit.svg assets/activity.svg ACTIVITY.md mobile/activity.png mobile/orbit.png 'mobile/orbit-*.gif' motion/weeks.gif README.md; then
             echo "No generated changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/contributions.json assets/contrib-heatmap.svg assets/orbit.svg assets/activity.svg ACTIVITY.md mobile/activity.png mobile/orbit.png motion/weeks.gif README.md
+          git add data/contributions.json assets/contrib-heatmap.svg assets/orbit.svg assets/activity.svg ACTIVITY.md mobile/activity.png mobile/orbit.png 'mobile/orbit-*.gif' motion/weeks.gif README.md
           git commit -m "chore: update contribution heatmap"
           git push

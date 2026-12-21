@@ -124,7 +124,7 @@ I’m building a city inspired by Andhra Pradesh. My street test starts on foot,
 
 ### [01 · Distributed inference on ESP32](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator)
 
-![Two ESP32 boards exchanging data](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/chips.jpg)
+![A pulse travels between two ESP32 boards](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/chips.gif)
 
 **Would a second processor make the model faster?** I wrote a small INT8 neural network in C++ and split its 16 hidden neurons evenly across two boards. I also ran the whole network on one board so I could check both speed and correctness.
 
@@ -146,7 +146,7 @@ The 13 µs of worker computation is already inside the round trip. For a single 
 
 ### [02 · Uday AI on a Redmi 7A](https://github.com/Udaykiranjammula-alpha/uday-ai-local-server)
 
-![On-device language model](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/phone.jpg)
+![Neural connections light up across the Redmi 7A screen](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/phone.gif)
 
 **Can a phone with 2 GB of RAM serve a language model to a laptop?** I run the model and web server on the phone. The laptop only needs a browser and a connection to the same Wi-Fi network.
 
@@ -160,7 +160,7 @@ I used **Qwen2.5 0.5B Instruct** with llama.cpp in Termux. With Q2_K weights and
 
 ### [03 · FileDNA for Windows and Android](https://github.com/Udaykiranjammula-alpha/file-dna)
 
-![FileDNA fingerprint illustration](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/files.jpg)
+![A red scanner sweeps over the FileDNA fingerprint](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/files.gif)
 
 **When should a file inspector warn you?** A PDF renamed to `holiday.jpg` is a straightforward mismatch. A Word document that starts with ZIP bytes is a more interesting case.
 
@@ -252,7 +252,7 @@ December so far | 318
 
 [Open the 90-day chart](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/mobile/orbit.png)
 
-![One ray per day, clockwise from the top](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/orbit.png?v=202612212108)
+![A light traces 90 daily contributions clockwise from the top](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/orbit-425ae0a586534fb2.gif)
 
 **814 contributions** on **53 days**. Longer rays represent more activity.
 

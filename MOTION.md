@@ -61,6 +61,10 @@ Open any title for an individual loop.
 
 ## On the bench
 
+**Animated covers** · [The cost of radio](mobile/chips.gif) · [Pocket server](mobile/phone.gif) · [FileDNA](mobile/files.gif)
+
+**Still images** · [ESP32](mobile/chips.jpg) · [Phone](mobile/phone.jpg) · [Fingerprint](mobile/files.jpg) · [Animation code](scripts/bench/animate.cpp)
+
 | Film | What to watch |
 | --- | --- |
 | [01 · One reply](motion/dial.gif) | Every mark is 22 µs. The dial fills before the reply arrives. |
