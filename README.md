@@ -14,9 +14,15 @@ I’m building **[ZOR](#zor)** and looking for **embedded software and systems e
 
 ![ZOR wordmark with a red light orbiting the O](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/zor.gif)
 
-**How long should a machine wait before it interrupts you?** I ran into this question twice, first with CPU alerts on Windows and again with a microphone on Android.
+[Sentinel](#sentinel) · [Sorzor](#sorzor) · [Music](#zor-music) · [AI](#zor-ai) · [Amaravati](#zor-amaravati)
 
-### [ZOR Sentinel](https://github.com/Udaykiranjammula-alpha/ZOR-SENTINEL) · Windows
+*Five projects illustrated with concept art. The [Sentinel gallery](https://github.com/Udaykiranjammula-alpha/ZOR-SENTINEL#visual-showcase) shows the actual Windows interface.*
+
+### Sentinel
+
+![ZOR Sentinel concept art featuring a processor and a red signal trace](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/sentinel.jpg)
+
+**[ZOR Sentinel](https://github.com/Udaykiranjammula-alpha/ZOR-SENTINEL) · Windows hardware monitor**
 
 A game stutters. By the time I open a monitor, the spike is gone. Sentinel keeps the last **15 minutes** in memory at one reading per second, so I can look back at the moment it happened.
 
@@ -26,7 +32,11 @@ A game stutters. By the time I open a monitor, the spike is gone. Sentinel keeps
 
 [Explore Sentinel in 3D](https://udaykiranjammula-alpha.github.io/ZOR-SENTINEL/) · [Trace the alert](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#zor-sentinel) · [Dashboard](https://github.com/Udaykiranjammula-alpha/ZOR-SENTINEL#visual-showcase)
 
-### [Sorzor](https://github.com/Udaykiranjammula-alpha/sorzor) · Android
+### Sorzor
+
+![Sorzor concept art featuring a chrome microphone surrounded by sound waves](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/sorzor.jpg)
+
+**[Sorzor](https://github.com/Udaykiranjammula-alpha/sorzor) · Android voice assistant**
 
 A single knock on the desk can be louder than my voice. In wake mode, Sorzor estimates the background level from four microphone readings. It then looks for **four consecutive readings** above an adaptive threshold before treating the sound as speech. Recognizing “Hey Zor” is a separate step.
 
@@ -34,11 +44,41 @@ Once the assistant starts a task, the floating panel shows its progress and keep
 
 [Work through the microphone example](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#sorzor) · [Read the Kotlin code](https://github.com/Udaykiranjammula-alpha/sorzor/blob/60662768e47f0152a65659820f4651d78e07c23a/app/src/main/java/com/uday/phoneai/service/VoiceInputHelper.kt#L64-L90)
 
-### Inside the studio
+### ZOR Music
 
-- **ZOR Music** · My Android adaptation of Echo Music. I’m working on how the library, player and lyrics fit together on a small screen.
-- **ZOR AI** · A workspace for comparing model responses side by side, trying code and switching between voice and text.
-- **ZOR Amaravati** · A playable city prototype built with Three.js and Rapier. I’m testing how walking, driving and collisions feel on streets inspired by Andhra Pradesh.
+![ZOR Music concept art featuring a stylus tracing a black record with a red label](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/music.jpg)
+
+**Android · Kotlin · Adapted from Echo Music**
+
+I’m working on the moment you leave the player to find another song. You might want to look through a playlist, check a lyric or browse tracks stored on the phone. The current song should keep playing until you choose another.
+
+The player supports background playback, local files and synchronized lyrics. My design test is simple. **Can I get back to the line I’m hearing with one hand?**
+
+[See the playback test](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#zor-music)
+
+### ZOR AI
+
+![ZOR AI concept art featuring two chrome faces on opposite sides of a red beam](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/ai.jpg)
+
+**Model comparison · Voice and text · Code execution**
+
+Which model feels faster when I’m writing code? I send the same prompt to two models and watch their answers stream side by side. **Time to first token** tells me how long I stare at a blank screen. **Tokens per second** tells me how quickly the rest arrives.
+
+For a short question, I care about the first pause. For a long code change, I care about how soon I can run a passing test.
+
+[Try the comparison prompt](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#zor-ai)
+
+### ZOR Amaravati
+
+![ZOR Amaravati concept art showing an auto rickshaw on a riverside road in Andhra Pradesh](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/amaravati.jpg)
+
+**Playable city prototype · Three.js · Rapier**
+
+I’m building a city inspired by Andhra Pradesh, starting with what a street feels like on foot. A road that looks wide enough from above can feel cramped when the camera follows a player past a parked vehicle.
+
+Three.js draws the street. Rapier handles movement and collisions. I test both together by walking a route, driving it and getting out near a wall. **Can I walk away without the camera or the character slipping through the geometry?**
+
+[Read the movement checks](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#zor-amaravati)
 
 ## Twelve weeks of code
 

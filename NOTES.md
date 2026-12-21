@@ -2,7 +2,9 @@
 
 **Engineering notes** · [Profile](https://github.com/Udaykiranjammula-alpha) · [Activity](ACTIVITY.md) · [Email](mailto:2500031243@kluniversity.in)
 
-[ZOR Sentinel](#zor-sentinel) · [Sorzor](#sorzor) · [ESP32 timing](#esp32-timing) · [Next experiment](#next-experiment) · [Phone server](#phone-server) · [FileDNA](#filedna) · [Project archive](#project-archive)
+[ZOR Sentinel](#zor-sentinel) · [Sorzor](#sorzor) · [Music](#zor-music) · [AI](#zor-ai) · [Amaravati](#zor-amaravati)
+
+[ESP32 timing](#esp32-timing) · [Next experiment](#next-experiment) · [Phone server](#phone-server) · [FileDNA](#filedna) · [Project archive](#project-archive)
 
 ## ZOR Sentinel
 
@@ -42,6 +44,41 @@ Suppose the first four readings are 400, 500, 600 and 500. The estimated backgro
 Try **1,800 → 1,900 → 1,400 → 2,000** after calibration. Conversation mode detects voice at the second reading. In wake mode the third reading breaks the sequence, so the fourth starts a new count. These values are recorder amplitudes, not decibels.
 
 [Audio monitor](https://github.com/Udaykiranjammula-alpha/sorzor/blob/60662768e47f0152a65659820f4651d78e07c23a/app/src/main/java/com/uday/phoneai/service/VoiceInputHelper.kt#L64-L90) · [Sorzor project](https://github.com/Udaykiranjammula-alpha/sorzor)
+
+## ZOR Music
+
+**A listening test for the Android player.** These are acceptance criteria for the interface I’m working on.
+
+1. Start a track with synchronized lyrics. Scroll back a few lines and return to the current line. Check that reading an earlier line didn’t seek the audio.
+2. Open the library and browse local tracks. Check that the song, position and queue stay intact until you deliberately choose another track.
+3. Lock the phone, pause with the media controls and resume. Reopen the lyrics. The highlighted line should follow playback, including the pause.
+
+I’d record the number of taps back to the current lyric and any audible break. Those two measurements catch different problems.
+
+## ZOR AI
+
+**A comparison anyone can repeat.** Give two models the same prompt in fresh conversations. Use the same output limit and run the same tests on each answer.
+
+> Write a Python function called `first_alert(samples)`. Each item is an ordered pair of elapsed seconds and CPU usage in percent. Return the first timestamp at which usage has stayed at or above 85% for at least 15 seconds. A reading below 85% resets the timer. Assume the last reading holds until the next sample. Evaluate only at sample times. Return None if there is no alert.
+
+| Samples | Expected result |
+| --- | --- |
+| `[(0, 85), (15, 85)]` | `15` |
+| `[(0, 90), (14, 90)]` | `None` |
+| `[(0, 90), (8, 70), (10, 90), (25, 90)]` | `25` |
+| `[]` | `None` |
+
+This exercise isolates Sentinel’s initial warning timer. It leaves out recovery and cooldown. Check correctness first, then compare startup delay, generation speed and time to passing code. These are test cases, not model scores.
+
+## ZOR Amaravati
+
+**One street, three movement checks.** I use these checks when integrating the city scene with the physics simulation.
+
+- **On foot.** Walk and sprint along the same stretch of pavement. Compare the distance covered in a fixed interval and watch the feet at the curb.
+- **In a vehicle.** Drive past the same corner slowly, then at speed. Watch where the visible wall and the collision boundary meet.
+- **Getting out.** Park beside a wall and exit. Check that the character lands on open ground, the camera returns to walking height and movement controls respond.
+
+For a failure, I’d save the location, direction of travel and input sequence so I could repeat it after changing the scene.
 
 ## ESP32 timing
 

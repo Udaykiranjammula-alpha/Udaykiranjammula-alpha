@@ -76,10 +76,12 @@ class ProfileEdition(unittest.TestCase):
 
     def test_direct_images(self):
         urls = re.findall(r'!\[[^]]+\]\(([^)]+)\)', MAIN)
-        self.assertEqual(len(urls), 13)
+        self.assertEqual(len(urls), 18)
         urls = [url for url in urls if '/motion/' not in url]
-        self.assertEqual(len(urls), 7)
-        total = 0
+        self.assertEqual(len(urls), 12)
+        banners = {'sentinel.jpg', 'sorzor.jpg', 'music.jpg', 'ai.jpg', 'amaravati.jpg'}
+        self.assertTrue(banners <= {url.split('/')[-1] for url in urls})
+        total = art_bytes = 0
         for url in urls:
             prefix = 'https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/'
             self.assertTrue(url.startswith(prefix))
@@ -87,7 +89,11 @@ class ProfileEdition(unittest.TestCase):
             self.assertRegex(name, r'^[a-z]+\.(jpg|png)$')
             raw = (ROOT / 'mobile' / name).read_bytes()
             self.assertTrue(raw.startswith(bytes.fromhex('89504e470d0a1a0a' if name.endswith('.png') else 'ffd8ff')))
-            total += len(raw)
+            if name in banners:
+                art_bytes += len(raw)
+            else:
+                total += len(raw)
+        self.assertLess(art_bytes, 350000)
         self.assertLess(total, 1200000)
 
     def test_zor(self):
