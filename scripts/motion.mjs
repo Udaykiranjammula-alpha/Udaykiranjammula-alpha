@@ -87,6 +87,7 @@ function file(t){
  text(46,328,'EXTENSION   .jpg',24,silver);text(754,328,'HEADER   %PDF-',24,white,'end')
 }
 function render(name,fn,h,count){
+ if(process.argv.includes('--studio') && !['wake','vinyl','arena','curb'].includes(name))return
  const dir=mkdtempSync(join(tmpdir(),'profile-motion-'))
  try{
   const svg=execFileSync('ffmpeg',['-hide_banner','-decoders'],{encoding:'utf8'}).includes('librsvg')
@@ -154,3 +155,93 @@ function sentinel(t){
  text(766,413,load(n)+'% CPU  /  '+held+' s held',24,silver,'end')
 }
 if(!process.argv.includes('--calendar'))render('sentinel',sentinel,450,225)
+
+// Short, self-contained teaching examples. No private data or recorded model results.
+function wake(t){
+ header('SORZOR / WAKE MODE','SAMPLE SIGNAL')
+ const data=[700,2200,540,1100,1800,1900,1400,2000,2100,1800,2000,900]
+ const p=Math.min(11.98,t*14),i=Math.floor(p)
+ let run=0
+ for(let j=0;j<=i;j++) run=run===4?4:data[j]>1600?run+1:0
+ for(let j=0;j<12;j++){
+  const x=62+j*61,v=data[j]
+  rect(x-20,115,40,164,'#191a1d',5)
+  rect(x-20,279-v*.07,40,v*.07,j>i?dim:v>1600?red:silver,5)
+ }
+ line('M32 167H766',white,2)
+ text(33,105,'Threshold  1,600',21,silver)
+ text(766,105,'Level  '+data[i].toLocaleString('en-US'),21,white,'end')
+ const x=62+61*Math.min(11,i+ease((p-i-.72)/.28))
+ line('M'+x+' 290v9',white,5)
+ for(let j=0;j<4;j++)rect(36+j*53,330,44,14,j<run?red:dim,6)
+ text(264,347,run+' / 4',23,white)
+ text(765,348,run===4?'Speech detected':run?'Counting':'Listening',32,white,'end','serif')
+}
+function vinyl(t){
+ header('ZOR MUSIC / SYNC','PLAYBACK STUDY')
+ const sec=t*8,paused=sec>=3&&sec<5,elapsed=sec<3?sec:sec<5?3:sec-2
+ const a=elapsed*2*Math.PI/3
+ dot(172,225,124,dim);dot(172,225,121,'#121215')
+ for(let i=51;i<120;i+=5)line('M'+(172-i)+' 225a'+i+' '+i+' 0 1 1 '+2*i+' 0a'+i+' '+i+' 0 1 1 -'+2*i+' 0',i%2?'#37383d':'#25262b',1.4)
+ dot(172,225,46,red);dot(172,225,6,black)
+ dot(172+33*Math.cos(a),225+33*Math.sin(a),5,white)
+ for(let k=0;k<2;k++)line('M'+(172+60*Math.cos(a+k*Math.PI))+' '+(225+60*Math.sin(a+k*Math.PI))+'L'+(172+110*Math.cos(a+k*Math.PI))+' '+(225+110*Math.sin(a+k*Math.PI)),silver,3,.7)
+ line('M322 130L294 257L253 287',silver,7);dot(322,130,14,white);dot(322,130,6,black)
+ line('M249 289l14 -10',white,13)
+ const words=['Streetlights fade','The river turns','Morning breaks']
+ for(let j=0;j<3;j++){
+  const active=Math.floor(elapsed/2)===j
+  text(404,148+j*54,words[j],36,active?white:'#74767e','start','serif')
+  if(active)rect(378,122+j*54,5,32,red,2)
+ }
+ line('M381 301H753',dim,5)
+ line('M381 301h'+(elapsed*62),red,5);dot(381+elapsed*62,301,6,white)
+ text(378,349,paused?'PAUSED':'PLAYING',22,paused?red:white)
+ text(760,349,'00:0'+Math.floor(elapsed)+' / 00:06',21,silver,'end')
+}
+function arena(t){
+ header('ZOR AI / MODEL RACE','SIMULATED')
+ const now=Math.min(t*8,6),x=s=>165+s*94
+ for(let j=0;j<=6;j++){
+  line('M'+x(j)+' 111V272',dim,1)
+  text(x(j),306,j+'s',20,silver,'middle')
+ }
+ for(let j=0;j<2;j++){
+  const y=150+88*j,start=j?2:1,end=j?4:5
+  text(33,y+9,'Model '+(j?'B':'A'),24,white)
+  line('M165 '+y+'H'+x(start),silver,3)
+  rect(x(start),y-17,(end-start)*94,34,'#292a2d',5)
+  if(now>start)rect(x(start),y-17,(Math.min(now,end)-start)*94,34,j?red:white,5)
+  if(now>=end)text(x(end)+14,y+8,'Done',22,white)
+ }
+ line('M'+x(now)+' 98V273','#ffe4b1',2);dot(x(now),98,5,white)
+ text(34,359,now<1?'One prompt, two models':now<4?'A starts first':'B finishes first',32,white,'start','serif')
+ text(766,359,now.toFixed(1)+' s',24,silver,'end')
+}
+function curb(t){
+ header('AMARAVATI / EXIT','DESIGN STUDY')
+ const x=136+302*ease(t/.44),parked=t>=.44
+ rect(35,109,731,175,'#18191d',8)
+ for(let i=0;i<10;i++)rect(49+i*73,137,36,4,'#57585e')
+ for(let i=0;i<18;i++)rect(34+i*41,294,38,19,'#47484b',2)
+ text(36,350,'WALL',21,silver)
+ rect(x-81,183,162,78,red,20)
+ rect(x-51,186,85,72,'#480e14',13)
+ rect(x-32,189,48,66,'#d42a24',8)
+ for(let j of [194,242]){rect(x+72,j,6,10,white,3);rect(x-80,j,5,10,'#ffb4a1',2)}
+ line('M'+(x+47)+' 194h15m-15 56h15','#ffb2a3',2)
+ if(parked){
+  line('M438 264V301',red,2)
+  line('M428 294l20 20m-20 0l20 -20',white,4)
+  line('M438 180V128H617',silver,2)
+  dot(438,128,20,red,.3)
+  if(t>.56)packet(438+179*ease((t-.69)/.23),128,white)
+ }
+ text(765,362,!parked?'Approach':t<.56?'Check both sides':t<.69?'Exit on open side':'Walk clear',33,white,'end','serif')
+}
+if(!process.argv.includes('--calendar')){
+ render('wake',wake,386,175)
+ render('vinyl',vinyl,388,200)
+ render('arena',arena,392,200)
+ render('curb',curb,398,175)
+}

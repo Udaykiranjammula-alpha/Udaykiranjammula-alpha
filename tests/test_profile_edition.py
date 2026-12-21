@@ -76,7 +76,7 @@ class ProfileEdition(unittest.TestCase):
 
     def test_direct_images(self):
         urls = re.findall(r'!\[[^]]+\]\(([^)]+)\)', MAIN)
-        self.assertEqual(len(urls), 18)
+        self.assertEqual(len(urls), 22)
         urls = [url for url in urls if '/motion/' not in url]
         self.assertEqual(len(urls), 12)
         banners = {'sentinel.jpg', 'sorzor.jpg', 'music.jpg', 'ai.jpg', 'amaravati.jpg'}
@@ -142,13 +142,24 @@ class ProfileEdition(unittest.TestCase):
         pulse = runpy.run_path(str(ROOT / 'scripts/activity.py'))['pulse']
         self.assertIn(pulse(data), MAIN)
         self.assertIn('**84 contributions**', pulse(dict(data, days=[dict(d, count=1) for d in data['days']])))
-        for name in ('weeks', 'phone', 'radio', 'header', 'zor', 'sentinel'):
+        for name in ('weeks', 'phone', 'radio', 'header', 'zor', 'sentinel', 'wake', 'vinyl', 'arena', 'curb'):
             self.assertIn('@main/motion/' + name + '.gif', MAIN)
             raw = (ROOT / 'motion' / (name + '.gif')).read_bytes()
             self.assertTrue(raw.startswith(b'GIF89a'))
             self.assertIn(b'NETSCAPE2.0', raw)
             self.assertGreaterEqual(raw.count(bytes.fromhex('21f904')), 150)
             self.assertLess(len(raw), 512000)
+
+    def test_studio(self):
+        gallery = (ROOT / 'ZOR.md').read_text()
+        self.assertIn('## Motion index', gallery)
+        size = 0
+        for name in ['sentinel', 'wake', 'vinyl', 'arena', 'curb']:
+            path = f'motion/{name}.gif'
+            self.assertIn(f']({path})', gallery)
+            self.assertEqual(MAIN.count(f'@main/{path}'), 1)
+            size += (ROOT / path).stat().st_size
+        self.assertLess(size, 1100000)
 
     def test_artwork(self):
         self.assertEqual(len(CARDS), 14)

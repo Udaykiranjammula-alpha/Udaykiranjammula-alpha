@@ -38,7 +38,7 @@ I study computer science at KL University. I build [ZOR](#zor), run neural netwo
 
 [Sentinel](#sentinel) · [Sorzor](#sorzor) · [Music](#zor-music) · [AI](#zor-ai) · [Amaravati](#zor-amaravati)
 
-*Five projects illustrated with concept art. The [Sentinel gallery](https://github.com/Udaykiranjammula-alpha/ZOR-SENTINEL#visual-showcase) shows the actual Windows interface.*
+*Five concept illustrations and five animated engineering examples. [Open the animations individually](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/ZOR.md#motion-index). The [Sentinel gallery](https://github.com/Udaykiranjammula-alpha/ZOR-SENTINEL#visual-showcase) shows the actual Windows interface.*
 
 ### Sentinel
 
@@ -62,6 +62,10 @@ A game stutters. By the time I open a monitor, the spike is gone. Sentinel keeps
 
 A knock on the desk can be louder than my voice. Sorzor samples the room, then waits for **four consecutive readings** above its noise threshold before checking for “Hey Zor”. A floating panel shows each task in progress and keeps **Stop** within reach.
 
+![Example microphone levels cross 1,600 four times in succession before Sorzor detects speech](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/wake.gif)
+
+**Watch the counter reset.** A single reading of 2,200 gets one mark. Later, four quieter readings in a row clear the 1,600 threshold. Duration matters as much as volume.
+
 [Work through the microphone example](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#sorzor) · [Read the Kotlin code](https://github.com/Udaykiranjammula-alpha/sorzor/blob/60662768e47f0152a65659820f4651d78e07c23a/app/src/main/java/com/uday/phoneai/service/VoiceInputHelper.kt#L64-L90)
 
 ### ZOR Music
@@ -71,6 +75,10 @@ A knock on the desk can be louder than my voice. Sorzor samples the room, then w
 **Android · Kotlin · Adapted from Echo Music**
 
 **Can I get back to the lyric I’m hearing with one hand?** I’m testing that transition across local playback, the library and synchronized lyrics. The music should keep playing while I browse.
+
+![The record, lyric highlight and playback clock pause together at three seconds](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/vinyl.gif)
+
+**A two-second pause.** In this design study, the record stops at 0:03. The highlighted lyric stays put until playback resumes and the audio reaches 0:04. A timer that followed the wall clock would have moved on without the listener.
 
 [See the playback test](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#zor-music)
 
@@ -82,6 +90,10 @@ A knock on the desk can be louder than my voice. Sorzor samples the room, then w
 
 I send the same prompt to two models. One may start writing first while the other finishes sooner. I track both time to first token and tokens per second. For code, I also want to know **which answer passes the tests first**.
 
+![Simulated model A streams from second one to five. B streams from second two to four.](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/arena.gif)
+
+**A starts first. B finishes first.** These are simulated times. A starts after one second and finishes at five. B takes two seconds to start and finishes at four. For the next test I use a real problem from Sentinel, deciding when a CPU spike deserves a warning.
+
 [Try the comparison prompt](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#zor-ai)
 
 ### ZOR Amaravati
@@ -91,6 +103,10 @@ I send the same prompt to two models. One may start writing first while the othe
 **Playable city prototype · Three.js · Rapier**
 
 I’m building a city inspired by Andhra Pradesh. My street test starts on foot, continues behind the wheel and ends parked beside a wall. The tricky part is getting out. Rapier needs to place the player on open ground while the Three.js camera finds a clear view.
+
+![Top-down design study of a car stopping next to a wall. The player steps out on the open side.](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/curb.gif)
+
+**What if the door faces a wall?** The cross marks the blocked exit. The dot shows the route I’d test on the opposite side. A clear landing spot still needs enough room for the first step.
 
 [Read the movement checks](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#zor-amaravati)
 

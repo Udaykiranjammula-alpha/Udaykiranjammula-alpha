@@ -45,6 +45,10 @@ Try **1,800 → 1,900 → 1,400 → 2,000** after calibration. Conversation mode
 
 [Audio monitor](https://github.com/Udaykiranjammula-alpha/sorzor/blob/60662768e47f0152a65659820f4651d78e07c23a/app/src/main/java/com/uday/phoneai/service/VoiceInputHelper.kt#L64-L90) · [Sorzor project](https://github.com/Udaykiranjammula-alpha/sorzor)
 
+### Follow the four readings
+
+The animation continues the example above. After 2,000, the next three readings are 2,100, 1,800 and 2,000. All four exceed 1,600. The earlier isolated peak of 2,200 fails because the next reading is only 540. This demonstrates the speech gate. It cannot tell which words were spoken.
+
 ## ZOR Music
 
 **A listening test for the Android player.** These are acceptance criteria for the interface I’m working on.
@@ -54,6 +58,20 @@ Try **1,800 → 1,900 → 1,400 → 2,000** after calibration. Conversation mode
 3. Lock the phone, pause with the media controls and resume. Reopen the lyrics. The highlighted line should follow playback, including the pause.
 
 I’d record the number of taps back to the current lyric and any audible break. Those two measurements catch different problems.
+
+### Which clock should move the lyrics?
+
+In the playback study, three original lines each occupy two seconds of audio. I pause after three seconds and resume two seconds later.
+
+| Real time | Audio position | Highlight |
+| --- | --- | --- |
+| 0 s | 0 s | Streetlights fade |
+| 2 s | 2 s | The river turns |
+| 3 s | 3 s | The river turns |
+| 5 s | 3 s | The river turns |
+| 6 s | 4 s | Morning breaks |
+
+The player’s position determines the line. A second check is to seek backward from five seconds of audio to one. The first line should light up immediately.
 
 ## ZOR AI
 
@@ -70,6 +88,12 @@ I’d record the number of taps back to the current lyric and any audible break.
 
 This exercise isolates Sentinel’s initial warning timer. It leaves out recovery and cooldown. Check correctness first, then compare startup delay, generation speed and time to passing code. These are test cases, not model scores.
 
+### Read the race
+
+The animation uses fictional timings to separate startup delay from completion time. Model A streams for four seconds after a one-second wait. Model B streams for two seconds after a two-second wait. B finishes a second earlier. Without output token counts, these durations alone cannot establish tokens per second.
+
+For the coding task, save the first answer from each model and record how many cases it passes. Keep any corrected answers separate so a fast second attempt cannot hide a failed first attempt.
+
 ## ZOR Amaravati
 
 **One street, three movement checks.** I use these checks when integrating the city scene with the physics simulation.
@@ -79,6 +103,17 @@ This exercise isolates Sentinel’s initial warning timer. It leaves out recover
 - **Getting out.** Park beside a wall and exit. Check that the character lands on open ground, the camera returns to walking height and movement controls respond.
 
 For a failure, I’d save the location, direction of travel and input sequence so I could repeat it after changing the scene.
+
+### Test the other door
+
+The exit diagram is a proposed test, not captured gameplay. I’d check the space occupied by the whole player capsule at each candidate exit. Then I’d check the path from the door to that spot. Testing the endpoint alone could place the player on the far side of a thin wall.
+
+| Parking position | Expected outcome |
+| --- | --- |
+| Both sides clear | Use the preferred door. |
+| One side against a wall | Use the clear side. |
+| Both sides blocked | Keep the player in the vehicle and explain why. |
+| Open ground beyond a low barrier | Reject a path that crosses the barrier. |
 
 ## ESP32 timing
 
