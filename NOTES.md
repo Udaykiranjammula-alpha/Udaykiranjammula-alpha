@@ -2,7 +2,46 @@
 
 **Engineering notes** · [Profile](https://github.com/Udaykiranjammula-alpha) · [Activity](ACTIVITY.md) · [Email](mailto:2500031243@kluniversity.in)
 
-[ESP32 timing](#esp32-timing) · [Next experiment](#next-experiment) · [Phone server](#phone-server) · [FileDNA](#filedna) · [Project archive](#project-archive)
+[ZOR Sentinel](#zor-sentinel) · [Sorzor](#sorzor) · [ESP32 timing](#esp32-timing) · [Next experiment](#next-experiment) · [Phone server](#phone-server) · [FileDNA](#filedna) · [Project archive](#project-archive)
+
+## ZOR Sentinel
+
+**When should a CPU spike become a warning?** I keep recording and alerting separate. A two-second spike can help explain a hitch in a game even when it ends too quickly to justify a notification.
+
+### Follow the timer
+
+This example uses simulated readings and the default CPU rule, starting with no active alert or cooldown.
+
+| Time | CPU | What happens |
+| --- | ---: | --- |
+| 3 s | 90% | Start timing the first peak. |
+| 5 s | 61% | Reset after two seconds. |
+| 10 s | 90% | Start a fresh timer. |
+| 25 s | 90% | Raise a warning after 15 seconds. |
+| 28 s | 68% | Resolve the alert and begin cooldown. |
+
+**What if the last reading were 83%?** The warning would stay active. I use a five-point gap between triggering and clearing an alert. This is called hysteresis. After recovery, the rule also waits 120 seconds before it can raise another alert.
+
+[Default thresholds](https://github.com/Udaykiranjammula-alpha/ZOR-SENTINEL/blob/f73d5f0e79f1750cf2010fc6ca21635e2b0bce3f/backend/app/services/diagnostics.py#L17-L23) · [Recovery and cooldown logic](https://github.com/Udaykiranjammula-alpha/ZOR-SENTINEL/blob/f73d5f0e79f1750cf2010fc6ca21635e2b0bce3f/backend/app/services/diagnostics.py#L275-L335)
+
+### How far back can I look?
+
+The Python service streams readings to React over WebSocket. A circular buffer holds 900 one-second samples. SQLite keeps 10-second and one-minute summaries for longer comparisons. If I’m looking for a brief stall, I start with the freshest data because a longer average can hide the peak.
+
+## Sorzor
+
+**Why does the same sound count in one mode and disappear in another?** Wake listening uses a higher threshold than an active conversation. I can test the difference with a short sequence of microphone amplitudes.
+
+Suppose the first four readings are 400, 500, 600 and 500. The estimated background level is 500. The wake threshold is 500 × 2.8, raised to the minimum of **1,600**. The conversation threshold is 500 × 2.1, or **1,050**.
+
+| Mode | Threshold range | Readings required |
+| --- | --- | ---: |
+| Wake | 1,600–4,200 | 4 |
+| Conversation | 950–3,200 | 2 |
+
+Try **1,800 → 1,900 → 1,400 → 2,000** after calibration. Conversation mode detects voice at the second reading. In wake mode the third reading breaks the sequence, so the fourth starts a new count. These values are recorder amplitudes, not decibels.
+
+[Audio monitor](https://github.com/Udaykiranjammula-alpha/sorzor/blob/60662768e47f0152a65659820f4651d78e07c23a/app/src/main/java/com/uday/phoneai/service/VoiceInputHelper.kt#L64-L90) · [Sorzor project](https://github.com/Udaykiranjammula-alpha/sorzor)
 
 ## ESP32 timing
 

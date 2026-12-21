@@ -4,11 +4,41 @@
 
 **B.Tech Computer Science · KL University · Guntur, India**
 
-I build [ZOR](#zor), a collection of apps and experiments spanning Windows, Android and the web. I also experiment with hardware I already have. An old Redmi became a language model server. On two ESP32 boards, I found that waiting for eight numbers to come back over the radio took longer than running the entire neural network locally.
+I write software for small machines and build tools to see where their time goes. My favorite result so far came from two ESP32s. **One board could run the whole neural network 170 times while it waited for the other to reply.**
 
-I’m looking for **embedded software and systems engineering internships**. I’m especially interested in measuring where time, memory and power go on small devices.
+I’m building **[ZOR](#zor)** and looking for **embedded software and systems engineering internships**.
 
-[Email me](mailto:2500031243@kluniversity.in) · [ZOR](#zor) · [Engineering notes](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md) · [GitHub activity](#github-activity) · [All repositories](https://github.com/Udaykiranjammula-alpha?tab=repositories)
+[Email me](mailto:2500031243@kluniversity.in) · [Heatmap](#twelve-weeks-of-code) · [Experiments](#selected-work) · [Engineering notes](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md)
+
+## ZOR
+
+![ZOR wordmark with a red light orbiting the O](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/zor.gif)
+
+**How long should a machine wait before it interrupts you?** I ran into this question twice, first with CPU alerts on Windows and again with a microphone on Android.
+
+### [ZOR Sentinel](https://github.com/Udaykiranjammula-alpha/ZOR-SENTINEL) · Windows
+
+A game stutters. By the time I open a monitor, the spike is gone. Sentinel keeps the last **15 minutes** in memory at one reading per second, so I can look back at the moment it happened.
+
+![Simulated CPU load reaches 90% twice. Only the second interval lasts long enough to raise a warning.](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/sentinel.gif)
+
+**Two peaks, one warning.** In this simulation both peaks hit 90% CPU. The first lasts two seconds. The second stays above the 85% threshold for 15 seconds and triggers a warning. Load has to fall to 80% or below to clear it. That gap keeps the alert from flickering around 85%.
+
+[Explore Sentinel in 3D](https://udaykiranjammula-alpha.github.io/ZOR-SENTINEL/) · [Trace the alert](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#zor-sentinel) · [Dashboard](https://github.com/Udaykiranjammula-alpha/ZOR-SENTINEL#visual-showcase)
+
+### [Sorzor](https://github.com/Udaykiranjammula-alpha/sorzor) · Android
+
+A single knock on the desk can be louder than my voice. In wake mode, Sorzor estimates the background level from four microphone readings. It then looks for **four consecutive readings** above an adaptive threshold before treating the sound as speech. Recognizing “Hey Zor” is a separate step.
+
+Once the assistant starts a task, the floating panel shows its progress and keeps **Stop** within reach.
+
+[Work through the microphone example](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#sorzor) · [Read the Kotlin code](https://github.com/Udaykiranjammula-alpha/sorzor/blob/60662768e47f0152a65659820f4651d78e07c23a/app/src/main/java/com/uday/phoneai/service/VoiceInputHelper.kt#L64-L90)
+
+### Inside the studio
+
+- **ZOR Music** · My Android adaptation of Echo Music. I’m working on how the library, player and lyrics fit together on a small screen.
+- **ZOR AI** · A workspace for comparing model responses side by side, trying code and switching between voice and text.
+- **ZOR Amaravati** · A playable city prototype built with Three.js and Rapier. I’m testing how walking, driving and collisions feel on streets inspired by Andhra Pradesh.
 
 ## Twelve weeks of code
 
@@ -21,32 +51,6 @@ I’m looking for **embedded software and systems engineering internships**. I�
 
 [Open animation](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/motion/weeks.gif) · [Daily counts](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/ACTIVITY.md) · Snapshot 21 Dec, 15:46 IST. Checked hourly. Today is partial.
 <!-- pulse:end -->
-
-## ZOR
-
-![ZOR wordmark with a red light orbiting the O](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/zor.gif)
-
-I use ZOR to explore a design question. **What should an interface show while the machine is working?** On a PC, I want to know what caused a slowdown. On a phone, I want to know whether the assistant heard me and how to stop it.
-
-### [ZOR Sentinel](https://github.com/Udaykiranjammula-alpha/ZOR-SENTINEL) · Windows
-
-A game stutters for a second. By the time I open a monitor, the spike is gone. I built Sentinel so I can look back at what the hardware was doing.
-
-A Python service reads hardware counters and sends updates to a React dashboard every second over WebSocket. I keep a lower-resolution history in SQLite so I can compare the live readings with an earlier session. The graphics view breaks down GPU use by process and tracks VRAM and clock speed.
-
-[Explore the 3D showcase](https://udaykiranjammula-alpha.github.io/ZOR-SENTINEL/) · [See the dashboard](https://github.com/Udaykiranjammula-alpha/ZOR-SENTINEL#visual-showcase)
-
-### [Sorzor](https://github.com/Udaykiranjammula-alpha/sorzor) · Android
-
-With wake listening enabled, Sorzor listens for **“Hey Zor”** while you use other apps. A floating control opens the assistant over the current screen. The waveform responds to your voice. When the assistant works through a task, a progress banner shows the current step and keeps **Stop** within reach.
-
-I’m interested in the handoff between listening and acting. A waveform tells you the microphone picked up sound. A step counter tells you the assistant has started doing something. Those need different signals.
-
-### Inside the studio
-
-- **ZOR Music** · My Android adaptation of Echo Music. I’m working on how the library, player and lyrics fit together on a small screen.
-- **ZOR AI** · A workspace for comparing model responses side by side, trying code and switching between voice and text.
-- **ZOR Amaravati** · A playable city prototype built with Three.js and Rapier. I’m testing how walking, driving and collisions feel on streets inspired by Andhra Pradesh.
 
 ## Selected work
 
@@ -114,6 +118,8 @@ A Word document can use a ZIP container. The header alone can’t tell me whethe
 [Read the experiment plan](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#next-experiment) · [Try the three engineering challenges](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/EXHIBIT.md)
 
 ## More projects
+
+[Browse all repositories](https://github.com/Udaykiranjammula-alpha?tab=repositories)
 
 **The Redmi home lab**  
 The same phone has a battery, a camera and Wi-Fi. I’ve explored three other uses for it.

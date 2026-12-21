@@ -128,3 +128,29 @@ function zor(t){
  packet(x,y,red)
 }
 if(!process.argv.includes('--calendar'))render('zor',zor,294,150)
+
+// Compressed playback of an illustrative CPU trace, in simulated seconds.
+function sentinel(t){
+ header('SENTINEL / CPU','SIMULATED · 30 s')
+ const x=n=>115+n*21, y=n=>315-(n-50)*4
+ const load=n=>n<3?62:n<5?90:n<10?61:n<28?90:68
+ const now=Math.min(30,t*33), n=Math.floor(now)
+ for(const v of [100,85,70,50]){
+  text(93,y(v)+7,v+'%',21,silver,'end')
+  line('M115 '+y(v)+'H745',v===85?red:dim,1.5)
+ }
+ for(let j=0;j<=30;j+=5)text(x(j),351,j+'s',20,silver,'middle')
+ let trace='M115 '+y(load(0))
+ for(let j=1;j<=30;j++)trace+='H'+x(j)+'V'+y(load(j))
+ line(trace,white,3)
+ line('M325 108H640',red,2)
+ text(482,100,'15 seconds',19,white,'middle')
+ line('M640 110V315',silver,1,.5)
+ line('M'+x(now)+' 113V315',red,2)
+ packet(x(now),y(load(n)),red)
+ const state=n<3?'Watching':n<5?'Brief spike':n<10?'Timer reset':n<25?'Above threshold':n<28?'Warning':'Resolved'
+ const held=n<3||n>=28?0:n<5?n-3:n<10?0:n-10
+ text(37,414,state,30,n>=25&&n<28?red:white,'start','sans-serif')
+ text(766,413,load(n)+'% CPU  /  '+held+' s held',24,silver,'end')
+}
+if(!process.argv.includes('--calendar'))render('sentinel',sentinel,450,225)
