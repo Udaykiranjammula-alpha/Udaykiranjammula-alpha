@@ -1,60 +1,18 @@
-<div align="center">
+![A turquoise kingfisher takes flight from an electronics bench, its feathers branching into copper traces.](assets/copperwing.jpg)
 
-<!--═══════════════════════════════════════════════════════════════════
-     HERO HEADER — MULTI-STOP GRADIENT WAVE
-═══════════════════════════════════════════════════════════════════-->
+# Jammula Uday Kiran
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0c0f1d,30:1e1b4b,60:4f46e5,80:8b5cf6,100:ec4899&height=250&section=header&text=Jammula%20Uday%20Kiran&fontSize=54&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=Systems%20Engineer%20%7C%20Digital%20Forensics%20%7C%20Edge%20AI%20%7C%20Full-Stack&descAlignY=58&descFontSize=18&descFontColor=c0caf5&descAlign=50" width="100%" alt="Header" />
+I’m a computer science student at KL University. I write C for small machines, run language models on my own hardware, and build web tools for people on campus.
 
-<!--═══════════════════════════════════════════════════════════════════
-     🌧️ CYBER RAIN ANIMATION (100% RELIABLE LOOPING GIF)
-═══════════════════════════════════════════════════════════════════-->
+**On the workbench**
 
-<img src="assets/matrix-rain.gif" width="100%" alt="Cyber Matrix Rain" />
+- **File forensics** · What can a file tell you before you open it? I compare its first bytes with its extension and inspect the contents locally. [FileDNA](https://github.com/Udaykiranjammula-alpha/file-dna)
+- **Embedded AI** · I split a neural network across ESP32 boards and pass each layer’s output over the radio. [ESP32 distributed inference](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator)
+- **Local AI** · I serve a language model through a Unix socket so applications on one machine can share it. [Uday AI Local Server](https://github.com/Udaykiranjammula-alpha/uday-ai-local-server)
+- **Campus software** · Students can file a grievance and staff can follow its progress through resolution. [Student Grievance Portal](https://github.com/Udaykiranjammula-alpha/STUDENT-GRIEVANCE-REDRESSAL-SYSTEM-SGRS-using-python)
+- **C programming** · I model accounts, loan repayments, and interest calculations in procedural C. [Banking & Loan Engine](https://github.com/Udaykiranjammula-alpha/Banking-Loan-Management-System-using-c)
 
-<!--═══════════════════════════════════════════════════════════════════
-     CHROMATIC TYPING ENGINE
-═══════════════════════════════════════════════════════════════════-->
-
-<a href="https://github.com/Udaykiranjammula-alpha">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=22&pause=1200&color=8B5CF6&center=true&vCenter=true&random=false&width=680&height=55&lines=Systems+%26+Digital+Forensics+Engineer+%E2%9A%A1;Creator+of+FileDNA+2.0+%E2%80%94+Byte-Level+Forensics+%F0%9F%94%8D;Distributed+Edge+AI+on+ESP32+Microcontrollers+%F0%9F%A7%A0;C%2FC%2B%2B+%7C+Python+%7C+Node.js+%7C+Linux+POSIX+%F0%9F%92%BB;KL+University+%7C+Computer+Science+%26+Engineering+%F0%9F%8E%93;Zero+Telemetry+%7C+Privacy-First+%7C+Open+Source+%F0%9F%9B%A1%EF%B8%8F" alt="Typing SVG" />
-</a>
-
-<br/>
-
-<!--═══════════════════════════════════════════════════════════════════
-     LIVE REAL-TIME STATUS PILLS
-═══════════════════════════════════════════════════════════════════-->
-
-<p>
-  <img src="https://komarev.com/ghpvc/?username=Udaykiranjammula-alpha&style=for-the-badge&color=f7768e&label=PROFILE+VIEWS&abbreviated=true" alt="Profile Views" />
-  &nbsp;
-  <img src="https://img.shields.io/badge/Status-Building%20FileDNA%20Ecosystem-7dcfff?style=for-the-badge&logo=statuspage&logoColor=white" alt="Status" />
-  &nbsp;
-  <img src="https://img.shields.io/badge/Timezone-IST%20UTC%2B05%3A30-bb9af7?style=for-the-badge&logo=clockify&logoColor=white" alt="Timezone" />
-  &nbsp;
-  <img src="https://img.shields.io/badge/Open%20For-Internships%20%26%20Collaboration-7aa2f7?style=for-the-badge&logo=handshake&logoColor=white" alt="Open For" />
-</p>
-
-<!--═══════════════════════════════════════════════════════════════════
-     SOCIAL & CONTACT HUB
-═══════════════════════════════════════════════════════════════════-->
-
-<p>
-  <a href="mailto:2500031243@kluniversity.in">
-    <img src="https://img.shields.io/badge/Email-2500031243%40kluniversity.in-f7768e?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-  </a>
-  &nbsp;
-  <a href="https://github.com/Udaykiranjammula-alpha">
-    <img src="https://img.shields.io/badge/GitHub-Udaykiranjammula--alpha-bb9af7?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  </a>
-  &nbsp;
-  <a href="https://github.com/Udaykiranjammula-alpha/file-dna">
-    <img src="https://img.shields.io/badge/FileDNA%202.0-Open%20Source-7dcfff?style=for-the-badge&logo=electron&logoColor=white" alt="FileDNA" />
-  </a>
-</p>
-
-</div>
+I'm open to systems engineering internships and collaboration. [Email me](mailto:2500031243@kluniversity.in)
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:7dcfff,35:7aa2f7,70:bb9af7,100:f7768e&height=3" width="100%" />
 
@@ -86,28 +44,16 @@
 
 ## ⚙️ Engineering Dossier
 
+I work mostly in C, C++ and Python on Linux. On my hardware bench, an ESP32 and a logic analyzer let me follow a timing problem from a FreeRTOS task down to a signal on a pin. In FileDNA, the equivalent starting point is a byte offset. I like tools that let someone else follow the same trail.
+
 ```zsh
-udaykiran@klu-systems:~$ cat /etc/engineer.profile
-╔══════════════════════════════════════════════════════════════════════════╗
-║  Host            : Jammula Uday Kiran                                   ║
-║  Institution     : KL University (K.L.E.F) — Computer Science & Engg.  ║
-║  Specialization  : Low-Level Systems · Digital Forensics · Edge AI      ║
-║  Philosophy      : "Deterministic performance, zero telemetry,          ║
-║                     hardware-aware architecture."                       ║
-║  Active R&D      : Distributed INT8 Tensor Acceleration                 ║
-║                    + Byte-Level Entropy Heuristics (FileDNA 2.0)        ║
-║  Current Stack   : C++20 | Python 3.12 | Node.js | Linux/POSIX          ║
-║  Security        : Zero Telemetry · Privacy-First · Open Source         ║
-╚══════════════════════════════════════════════════════════════════════════╝
+$ cat /etc/engineer.profile
+Focus     Low-Level Systems
+Bench     ESP32-WROOM-32D · FreeRTOS · 8-channel logic analyzer
+Host      Linux · C++20 · Python
 
-udaykiran@klu-systems:~$ ls /home/projects --flagship
-  FileDNA-2.0 ............... [ACTIVE]  Digital Forensics & File Intelligence
-  ESP32-Distributed-ML ....... [ACTIVE]  Distributed Edge AI Inference
-  Uday-AI-Local-Server ....... [ACTIVE]  Private On-Device LLM Engine
-  Banking-Engine-C ........... [STABLE]  High-Performance Financial Suite
-  Student-Grievance-Portal ... [STABLE]  Academic Management System
-
-udaykiran@klu-systems:~$ █
+$ ls /home/projects --flagship
+file-dna/   esp32-distributed-ml-accelerator/   uday-ai-local-server/
 ```
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:7dcfff,35:7aa2f7,70:bb9af7,100:f7768e&height=3" width="100%" />
@@ -115,6 +61,8 @@ udaykiran@klu-systems:~$ █
 ---
 
 ## 🌟 Flagship Projects
+
+![An island of etched circuits rises above teal waves beneath a vermilion sun.](assets/circuit-island.jpg)
 
 <br/>
 
@@ -131,7 +79,7 @@ udaykiran@klu-systems:~$ █
 
 </div>
 
-> **Privacy-first, fully offline, zero-telemetry digital file forensics and binary anomaly detection ecosystem for Windows & Android — engineered with zero-copy memory-mapped I/O, SIMD-accelerated multi-hash streaming, compact Radix Trie header validation, and formal Shannon entropy profiling.**
+FileDNA checks the header against the extension, measures how byte values are distributed, and computes file hashes locally. A dense patch of bytes can point an investigator toward a compressed or encrypted region. The hex view lets them inspect that region directly.
 
 <div align="center">
 
@@ -146,7 +94,7 @@ udaykiran@klu-systems:~$ █
 <br/>
 
 <details>
-<summary><strong>🔬 Click to Expand — Internal Byte Pipeline & Forensics Architecture Dossier</strong></summary>
+<summary><strong>🔬 Inside FileDNA · From file header to hex view</strong></summary>
 
 <br/>
 
@@ -274,10 +222,10 @@ FileDNA 2.0 bypasses spoofable file extensions by matching binary prefixes again
 
 </div>
 
-> **Distributed INT8-quantized deep neural network inference across a mesh of networked ESP32 microcontrollers — no cloud, no GPU, no compromise.**
+Each ESP32 runs a slice of a quantized model and sends its output to the next board over ESP-NOW. The interesting tradeoff is where to split the layers. Even a fast layer can hold up the pipeline if its output takes too long to transmit.
 
 <details>
-<summary><strong>🔬 Click to Expand — Distributed Cluster Topology, Ring Buffer Protocol & INT8 Math</strong></summary>
+<summary><strong>🔬 Inside the cluster · Layer placement, radio transfers and INT8 math</strong></summary>
 
 <br/>
 
@@ -435,10 +383,10 @@ Empirical benchmarks measured on a physical 4-node ESP32 cluster running quantiz
 
 </div>
 
-> **Air-gapped, zero-telemetry local LLM orchestration engine — serving GGUF-quantized transformer models over low-latency POSIX Unix sockets with zero cloud dependency and strict hardware memory budgeting.**
+A local client sends a prompt through a Unix socket. The server manages conversation history and runs a GGUF model with llama.cpp. Model precision and context length both draw on the same memory budget.
 
 <details>
-<summary><strong>🔬 Click to Expand — Private Unix Socket IPC & Quantization Execution Dossier</strong></summary>
+<summary><strong>🔬 Inside the server · Unix sockets and model memory</strong></summary>
 
 <br/>
 
@@ -655,10 +603,34 @@ $$\text{Required Bandwidth} = \text{Model Size (GB)} \times \text{Tokens per Sec
 
 <br/>
 
-*⭐️ If my work resonates — star a repo, open an issue, or just say hello.*
-*Always open to collaboration, pair-programming, and systems discussions.*
+<p>
+  <img src="https://komarev.com/ghpvc/?username=Udaykiranjammula-alpha&style=for-the-badge&color=f7768e&label=PROFILE+VIEWS&abbreviated=true" alt="Profile Views" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/Status-Building%20FileDNA%20Ecosystem-7dcfff?style=for-the-badge&logo=statuspage&logoColor=white" alt="Status" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/Timezone-IST%20UTC%2B05%3A30-bb9af7?style=for-the-badge&logo=clockify&logoColor=white" alt="Timezone" />
+  &nbsp;
+  <img src="https://img.shields.io/badge/Open%20For-Internships%20%26%20Collaboration-7aa2f7?style=for-the-badge&logo=handshake&logoColor=white" alt="Open For" />
+</p>
 
-<br/>
+<!--═══════════════════════════════════════════════════════════════════
+     SOCIAL & CONTACT HUB
+═══════════════════════════════════════════════════════════════════-->
+
+<p>
+  <a href="mailto:2500031243@kluniversity.in">
+    <img src="https://img.shields.io/badge/Email-2500031243%40kluniversity.in-f7768e?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/Udaykiranjammula-alpha">
+    <img src="https://img.shields.io/badge/GitHub-Udaykiranjammula--alpha-bb9af7?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/Udaykiranjammula-alpha/file-dna">
+    <img src="https://img.shields.io/badge/FileDNA%202.0-Open%20Source-7dcfff?style=for-the-badge&logo=electron&logoColor=white" alt="FileDNA" />
+  </a>
+</p>
+
 
 <!--═══════════════════════════════════════════════════════════════════
      FOOTER — INVERTED GRADIENT WAVE
