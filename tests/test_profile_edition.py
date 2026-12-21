@@ -79,21 +79,25 @@ class ProfileEdition(unittest.TestCase):
         self.assertEqual(len(urls), 25)
         urls = [url for url in urls if '/motion/' not in url]
         self.assertEqual(len(urls), 11)
-        banners = {'sentinel.jpg', 'sorzor.jpg', 'music.jpg', 'ai.jpg', 'amaravati.jpg'}
+        banners = {'sentinel.gif', 'sorzor.gif', 'music.gif', 'ai.gif', 'amaravati.gif'}
         self.assertTrue(banners <= {url.split('/')[-1] for url in urls})
         total = art_bytes = 0
         for url in urls:
             prefix = 'https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/'
             self.assertTrue(url.startswith(prefix))
             name = url[len(prefix):].split('?')[0]
-            self.assertRegex(name, r'^[a-z]+\.(jpg|png)$')
+            self.assertRegex(name, r'^[a-z]+\.(jpg|png|gif)$')
             raw = (ROOT / 'mobile' / name).read_bytes()
-            self.assertTrue(raw.startswith(bytes.fromhex('89504e470d0a1a0a' if name.endswith('.png') else 'ffd8ff')))
             if name in banners:
+                self.assertTrue(raw.startswith(b'GIF89a'))
+                self.assertIn(b'NETSCAPE2.0', raw)
+                self.assertEqual(int.from_bytes(raw[6:8], 'little'), 720)
+                self.assertGreaterEqual(raw.count(bytes.fromhex('21f904')), 135)
                 art_bytes += len(raw)
             else:
+                self.assertTrue(raw.startswith(bytes.fromhex('89504e470d0a1a0a' if name.endswith('.png') else 'ffd8ff')))
                 total += len(raw)
-        self.assertLess(art_bytes, 350000)
+        self.assertLess(art_bytes, 7000000)
         self.assertLess(total, 1200000)
 
     def test_zor(self):
@@ -125,7 +129,8 @@ class ProfileEdition(unittest.TestCase):
         self.assertIn('/blob/main/ZOR.md)', MAIN)
         for project in ['sentinel', 'sorzor', 'music', 'ai', 'amaravati']:
             path = 'mobile/' + project + '.jpg'
-            self.assertEqual(gallery.count('](' + path + ')'), 2)
+            self.assertEqual(gallery.count('](' + path + ')'), 1)
+            self.assertIn(f'](mobile/{project}.gif)', gallery)
             self.assertTrue((ROOT / path).is_file())
         self.assertNotIn('cdn.jsdelivr.net', gallery)
 

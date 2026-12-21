@@ -46,11 +46,11 @@ I tried drawing the O in ZOR four ways. In the last one, five rings turn indepen
 
 [Sentinel](#sentinel) · [Sorzor](#sorzor) · [Music](#zor-music) · [AI](#zor-ai) · [Amaravati](#zor-amaravati)
 
-*Five concept illustrations and five animated engineering examples. [Open the animations individually](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/ZOR.md#motion-index). The [Sentinel gallery](https://github.com/Udaykiranjammula-alpha/ZOR-SENTINEL#visual-showcase) shows the actual Windows interface.*
+*Five animated banners and five engineering demos. [Open the animations individually](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/ZOR.md#motion-index). The [Sentinel gallery](https://github.com/Udaykiranjammula-alpha/ZOR-SENTINEL#visual-showcase) shows the actual Windows interface.*
 
 ### Sentinel
 
-![ZOR Sentinel concept art featuring a processor and a red signal trace](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/sentinel.jpg)
+![A red pulse crosses the Sentinel processor and lights the signal trace](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/sentinel.gif)
 
 **[ZOR Sentinel](https://github.com/Udaykiranjammula-alpha/ZOR-SENTINEL) · Windows hardware monitor**
 
@@ -64,7 +64,7 @@ A game stutters. By the time I open a monitor, the spike is gone. Sentinel keeps
 
 ### Sorzor
 
-![Sorzor concept art featuring a chrome microphone surrounded by sound waves](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/sorzor.jpg)
+![Sound waves radiate from the Sorzor microphone as four lights flare in sequence](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/sorzor.gif)
 
 **[Sorzor](https://github.com/Udaykiranjammula-alpha/sorzor) · Android voice assistant**
 
@@ -78,7 +78,7 @@ A knock on the desk can be louder than my voice. Sorzor samples the room, then w
 
 ### ZOR Music
 
-![ZOR Music concept art featuring a stylus tracing a black record with a red label](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/music.jpg)
+![Gold markings turn on a red record label beneath a stationary ZOR Music stylus](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/music.gif)
 
 **Android · Kotlin · Adapted from Echo Music**
 
@@ -92,7 +92,7 @@ A knock on the desk can be louder than my voice. Sorzor samples the room, then w
 
 ### ZOR AI
 
-![ZOR AI concept art featuring two chrome faces on opposite sides of a red beam](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/ai.jpg)
+![Two chrome faces exchange light across the ZOR AI beam](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/ai.gif)
 
 **Model comparison · Voice and text · Code execution**
 
@@ -106,7 +106,7 @@ I send the same prompt to two models. One may start writing first while the othe
 
 ### ZOR Amaravati
 
-![ZOR Amaravati concept art showing an auto rickshaw on a riverside road in Andhra Pradesh](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/amaravati.jpg)
+![Traffic lights follow the bend in the Amaravati road as the river shimmers](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/amaravati.gif)
 
 **Playable city prototype · Three.js · Rapier**
 
