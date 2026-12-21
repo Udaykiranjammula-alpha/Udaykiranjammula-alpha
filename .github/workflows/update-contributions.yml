@@ -2,8 +2,11 @@ name: Update contribution heatmap
 
 on:
   schedule:
-    - cron: "17 4 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/update-contributions.yml", "scripts/activity.py", "scripts/render_orbit.py", "scripts/fetch_contributions.py"]
 
 concurrency:
   group: update-contributions
@@ -20,17 +23,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: python scripts/fetch_contributions.py
+      - run: python scripts/fetch_contributions.py --strict
       - run: python scripts/render_heatmap.py
       - run: python scripts/render_orbit.py
+      - run: python scripts/activity.py
+      - run: python tests/test_profile_edition.py
       - name: Commit generated updates when changed
         run: |
-          if git diff --quiet -- data/contributions.json assets/contrib-heatmap.svg assets/orbit.svg; then
+          if git diff --quiet -G '"date"|"count"' -- data/contributions.json && [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            echo "Contribution counts unchanged."
+            exit 0
+          fi
+          if git diff --quiet -- data/contributions.json assets/contrib-heatmap.svg assets/orbit.svg assets/activity.svg ACTIVITY.md; then
             echo "No generated changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/contributions.json assets/contrib-heatmap.svg assets/orbit.svg
+          git add data/contributions.json assets/contrib-heatmap.svg assets/orbit.svg assets/activity.svg ACTIVITY.md
           git commit -m "chore: update contribution heatmap"
           git push

@@ -4,6 +4,8 @@
 
 I study computer science at **KL University** in India. I gave a neural network a second processor and watched it slow down. I gave an old phone a language model and got a working server. Those are my favorite kinds of experiments.
 
+[Read my daily contribution calendar and monthly totals](ACTIVITY.md)
+
 ## Engineering
 
 ### 01  /  Can two ESP32s beat one?
@@ -24,7 +26,7 @@ I used a 16 → 16 → 4 network with INT8 weights and INT32 accumulators. The f
 
 The 13 µs worker measurement is already part of the 3,754 µs round trip. My next test would batch several inputs per transmission and measure throughput separately from response time.
 
-[Read the benchmarks ↗](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator#benchmark-results) · [Original test output](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator/blob/main/images/benchmark-result.png)
+[Read the inference benchmark](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator/blob/main/benchmarks/benchmark-results.md) · [Separate matrix multiplication test](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator/blob/main/images/benchmark-result.png)
 
 ---
 
@@ -79,7 +81,7 @@ I kept coming back to the Redmi 7A. A battery, a camera and a Wi-Fi radio make a
 
 **Lens of Uday**  ·  Gaddamunugu, India
 
-Three skies over Gaddamunugu. I built a [photographic archive](https://github.com/Udaykiranjammula-alpha/lens_of_uday) with a Three.js gallery so you can walk through the collection.
+The road, fields and changing skies of Gaddamunugu. I built a [photographic archive](https://github.com/Udaykiranjammula-alpha/lens_of_uday) with a Three.js gallery so you can walk through the collection.
 
 ## Contact
 

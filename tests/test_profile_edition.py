@@ -39,6 +39,27 @@ class ProfileEdition(unittest.TestCase):
         self.assertIn('0 ACTIVE DAYS', empty)
         ElementTree.fromstring(empty)
 
+    def test_heatmap(self):
+        import runpy
+        import json
+        build = runpy.run_path(str(ROOT / 'scripts/activity.py'))['build']
+        data = json.loads((ROOT / 'data/contributions.json').read_text())
+        chart, report = build(data)
+        self.assertEqual(chart, (ROOT / 'assets/activity.svg').read_text())
+        self.assertEqual(report, (ROOT / 'ACTIVITY.md').read_text())
+        self.assertEqual(chart.count('<title>'), 366)
+        self.assertIn('](assets/activity.svg)', MAIN)
+        days = data['days'][-365:]
+        for value in [0, 1]:
+            chart, report = build(dict(data, days=[dict(d, count=value) for d in days]))
+            self.assertIn(f'**{365 * value} contributions**', report)
+            self.assertIn(f'**{365 * value} active days**', report)
+            self.assertIn(f'**{365 * value} days**', report)
+        with self.assertRaises(ValueError):
+            build(dict(data, days=days[:-1]))
+        with self.assertRaises(ValueError):
+            build(dict(data, days=days[:-1]+[days[-2]]))
+
     def test_artwork(self):
         self.assertEqual(len(CARDS), 14)
         total = 0
@@ -63,7 +84,7 @@ class ProfileEdition(unittest.TestCase):
         self.assertEqual(MAIN.count('<details>'), 3)
         self.assertEqual(MAIN.count('</details>'), 3)
         ElementTree.parse(footer)
-        self.assertLess(total + footer.stat().st_size, 1024 * 1024)
+        self.assertLess(total + footer.stat().st_size + (ROOT / "assets/activity.svg").stat().st_size, 1024 * 1024)
 
 
 if __name__ == '__main__':
