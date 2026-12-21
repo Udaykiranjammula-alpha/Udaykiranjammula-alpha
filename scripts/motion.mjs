@@ -105,3 +105,26 @@ if(!process.argv.includes('--calendar')){
  render('phone',phone,369,150)
  render('header',file,374,150)
 }
+
+// ZOR wordmark. The signal is decorative, not recorded telemetry.
+function zor(t){
+ const a=2*Math.PI*t
+ for(let j=-8;j<=8;j++){
+  let d=''
+  for(let x=0;x<=800;x+=4){
+   const u=(x-400)/400, amp=Math.sin(u*Math.PI/2)**4
+   const y=147+j*4+amp*(68*Math.sin(9*u+j*.23)+19*Math.sin(17*u))
+   d+=(x?'L':'M')+x+' '+y.toFixed(1)
+  }
+  line(d,j===0?white:red,j===0?2:1.2,.8-Math.abs(j)*.055)
+ }
+ line('M190 83H304L190 211H304M503 211V83H575C628 83 628 150 575 150H503M552 150L613 211',white,13)
+ for(let i=0;i<100;i++){
+  const b=i*Math.PI/50,r=67
+  dot(403+r*Math.cos(b),147+r*Math.sin(b),2.1+1.7*(.5+.5*Math.cos(b-a)),white)
+ }
+ const x=403+86*Math.cos(a),y=147+31*Math.sin(a)
+ line('M317 147a86 31 0 1 1 172 0a86 31 0 1 1 -172 0',red,1.6)
+ packet(x,y,red)
+}
+if(!process.argv.includes('--calendar'))render('zor',zor,294,150)

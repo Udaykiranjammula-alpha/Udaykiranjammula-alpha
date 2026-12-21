@@ -76,7 +76,7 @@ class ProfileEdition(unittest.TestCase):
 
     def test_direct_images(self):
         urls = re.findall(r'!\[[^]]+\]\(([^)]+)\)', MAIN)
-        self.assertEqual(len(urls), 11)
+        self.assertEqual(len(urls), 12)
         urls = [url for url in urls if '/motion/' not in url]
         self.assertEqual(len(urls), 7)
         total = 0
@@ -90,6 +90,11 @@ class ProfileEdition(unittest.TestCase):
             total += len(raw)
         self.assertLess(total, 1200000)
 
+    def test_zor(self):
+        for item in ['## ZOR', 'ZOR-SENTINEL', '/sorzor)', 'ZOR Music', 'ZOR AI', 'ZOR Amaravati']:
+            self.assertIn(item, MAIN)
+        self.assertNotRegex(MAIN, r'(?i)github.com/Udaykiranjammula-alpha/(zor-music|zor-ai-v2)')
+
     def test_motion(self):
         import runpy
         import json
@@ -97,7 +102,7 @@ class ProfileEdition(unittest.TestCase):
         pulse = runpy.run_path(str(ROOT / 'scripts/activity.py'))['pulse']
         self.assertIn(pulse(data), MAIN)
         self.assertIn('**84 contributions**', pulse(dict(data, days=[dict(d, count=1) for d in data['days']])))
-        for name in ('weeks', 'phone', 'radio', 'header'):
+        for name in ('weeks', 'phone', 'radio', 'header', 'zor'):
             self.assertIn('@main/motion/' + name + '.gif', MAIN)
             raw = (ROOT / 'motion' / (name + '.gif')).read_bytes()
             self.assertTrue(raw.startswith(b'GIF89a'))

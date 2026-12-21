@@ -4,11 +4,11 @@
 
 **B.Tech Computer Science · KL University · Guntur, India**
 
-I build systems for hardware I already have. An old Redmi became a language model server. On two ESP32 boards, I found that waiting for eight numbers to come back over the radio took longer than running the entire neural network locally.
+I build [ZOR](#zor), a collection of apps and experiments spanning Windows, Android and the web. I also experiment with hardware I already have. An old Redmi became a language model server. On two ESP32 boards, I found that waiting for eight numbers to come back over the radio took longer than running the entire neural network locally.
 
 I’m looking for **embedded software and systems engineering internships**. I’m especially interested in measuring where time, memory and power go on small devices.
 
-[Email me](mailto:2500031243@kluniversity.in) · [Engineering notes](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md) · [GitHub activity](#github-activity) · [All repositories](https://github.com/Udaykiranjammula-alpha?tab=repositories)
+[Email me](mailto:2500031243@kluniversity.in) · [ZOR](#zor) · [Engineering notes](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md) · [GitHub activity](#github-activity) · [All repositories](https://github.com/Udaykiranjammula-alpha?tab=repositories)
 
 ## Twelve weeks of code
 
@@ -21,6 +21,32 @@ I’m looking for **embedded software and systems engineering internships**. I�
 
 [Open animation](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/motion/weeks.gif) · [Daily counts](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/ACTIVITY.md) · Snapshot 21 Dec, 15:44 IST. Checked hourly. Today is partial.
 <!-- pulse:end -->
+
+## ZOR
+
+![ZOR wordmark with a red light orbiting the O](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/zor.gif)
+
+I use ZOR to explore a design question. **What should an interface show while the machine is working?** On a PC, I want to know what caused a slowdown. On a phone, I want to know whether the assistant heard me and how to stop it.
+
+### [ZOR Sentinel](https://github.com/Udaykiranjammula-alpha/ZOR-SENTINEL) · Windows
+
+A game stutters for a second. By the time I open a monitor, the spike is gone. I built Sentinel so I can look back at what the hardware was doing.
+
+A Python service reads hardware counters and sends updates to a React dashboard every second over WebSocket. I keep a lower-resolution history in SQLite so I can compare the live readings with an earlier session. The graphics view breaks down GPU use by process and tracks VRAM and clock speed.
+
+[Explore the 3D showcase](https://udaykiranjammula-alpha.github.io/ZOR-SENTINEL/) · [See the dashboard](https://github.com/Udaykiranjammula-alpha/ZOR-SENTINEL#visual-showcase)
+
+### [Sorzor](https://github.com/Udaykiranjammula-alpha/sorzor) · Android
+
+With wake listening enabled, Sorzor listens for **“Hey Zor”** while you use other apps. A floating control opens the assistant over the current screen. The waveform responds to your voice. When the assistant works through a task, a progress banner shows the current step and keeps **Stop** within reach.
+
+I’m interested in the handoff between listening and acting. A waveform tells you the microphone picked up sound. A step counter tells you the assistant has started doing something. Those need different signals.
+
+### Inside the studio
+
+- **ZOR Music** · My Android adaptation of Echo Music. I’m working on how the library, player and lyrics fit together on a small screen.
+- **ZOR AI** · A workspace for comparing model responses side by side, trying code and switching between voice and text.
+- **ZOR Amaravati** · A playable city prototype built with Three.js and Rapier. I’m testing how walking, driving and collisions feel on streets inspired by Andhra Pradesh.
 
 ## Selected work
 
