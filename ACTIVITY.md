@@ -4,7 +4,7 @@ Public GitHub calendar from **22 Dec 2025** through **21 Dec 2026**. Fetched 21 
 
 [Profile](https://github.com/Udaykiranjammula-alpha) · [Source calendar](https://github.com/users/Udaykiranjammula-alpha/contributions) · [Daily data](data/contributions.json)
 
-![Rolling 365-day contribution heatmap](https://raw.githubusercontent.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/main/mobile/activity.png)
+![Rolling 365-day contribution heatmap](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/activity.png)
 
 ## At a glance
 

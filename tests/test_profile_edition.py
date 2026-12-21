@@ -66,6 +66,9 @@ class ProfileEdition(unittest.TestCase):
         text = re.sub(r'!\[[^]]*\]\([^)]+\)', '', MAIN)
         self.assertNotIn('<details', text)
         self.assertNotIn('<img', text)
+        for filename in ['portrait.jpg', 'activity.png', 'orbit.png']:
+            self.assertIn('/blob/main/mobile/' + filename, text)
+        self.assertEqual(len(re.findall(r'`[·░▒▓█]{7}`', text)), 4)
         for item in ['# Jammula Uday Kiran', 'contributions**', 'Longest streak', 'Last four weeks',
                      '22 µs', '3,754 µs', 'Redmi 7A', 'FileDNA', 'Lens of Uday', 'mailto:']:
             self.assertIn(item, text)
@@ -76,7 +79,7 @@ class ProfileEdition(unittest.TestCase):
         self.assertEqual(len(urls), 7)
         total = 0
         for url in urls:
-            prefix = 'https://raw.githubusercontent.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/main/mobile/'
+            prefix = 'https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/'
             self.assertTrue(url.startswith(prefix))
             name = url[len(prefix):].split('?')[0]
             self.assertRegex(name, r'^[a-z]+\.(jpg|png)$')

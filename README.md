@@ -1,4 +1,4 @@
-![Jammula Uday Kiran](https://raw.githubusercontent.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/main/mobile/portrait.jpg)
+![Jammula Uday Kiran](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/portrait.jpg)
 
 # Jammula Uday Kiran
 
@@ -6,14 +6,27 @@
 
 I write software for small machines. I’ve split a neural network between two ESP32s, turned an old phone into an AI server and built a tool that looks inside files.
 
-[Email me](mailto:2500031243@kluniversity.in) · [Projects](https://github.com/Udaykiranjammula-alpha?tab=repositories) · [Illustrated challenges](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/EXHIBIT.md)
+[Portrait](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/mobile/portrait.jpg) · [Email me](mailto:2500031243@kluniversity.in) · [Projects](https://github.com/Udaykiranjammula-alpha?tab=repositories) · [Illustrated challenges](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/EXHIBIT.md)
 
 ## GitHub activity
 
 <!-- activity:start -->
 **826 contributions** · **41-day streak**
 
-![365-day contribution heatmap](https://raw.githubusercontent.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/main/mobile/activity.png?v=202612211525)
+### Last four weeks
+
+From | 7 days | Total
+---|---|---:
+24 Nov | `██▓▓▓▓▓` | 157
+01 Dec | `▓▓█▓▓▓▓` | 103
+08 Dec | `▓▓▓▓▓▓█` | 93
+15 Dec | `█▓▓▓▓▓▓` | 105
+
+One square per day, left to right. `·` 0 · `░` 1–4 · `▒` 5–9 · `▓` 10–19 · `█` 20+
+
+[Open the full 365-day heatmap](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/mobile/activity.png)
+
+![365-day contribution heatmap](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/activity.png?v=202612211525)
 
 Last 365 days | Count
 ---|---:
@@ -25,20 +38,11 @@ Previous 7 days | 93
 Last 30 days | 534
 December so far | 301
 
-### Last four weeks
-
-From | Daily activity | Total
----|---|---:
-24 Nov | `██▆▆▆▆▆` | 157
-01 Dec | `▆▆█▆▆▆▆` | 103
-08 Dec | `▆▆▆▆▆▆█` | 93
-15 Dec | `█▆▆▆▆▆▆` | 105
-
-Each bar is one day, from left to right. Heights start at 0, 1, 5, 10 and 20 contributions.
-
 ### Last 90 days
 
-![One ray per day, clockwise from the top](https://raw.githubusercontent.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/main/mobile/orbit.png?v=202612211525)
+[Open the 90-day chart](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/mobile/orbit.png)
+
+![One ray per day, clockwise from the top](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/orbit.png?v=202612211525)
 
 **797 contributions** on **53 days**. Longer rays represent more activity.
 
@@ -49,7 +53,7 @@ Updated 21 Dec 2026 at 15:25 IST. Checked hourly. The latest day may be incomple
 
 ## Selected engineering
 
-![Two ESP32 boards exchanging data](https://raw.githubusercontent.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/main/mobile/chips.jpg)
+![Two ESP32 boards exchanging data](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/chips.jpg)
 
 ### 01 · Distributed inference on ESP32
 
@@ -68,7 +72,7 @@ There was time for **170 complete local runs** while the first board waited for 
 
 ---
 
-![On-device language model](https://raw.githubusercontent.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/main/mobile/phone.jpg)
+![On-device language model](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/phone.jpg)
 
 ### 02 · Uday AI on a Redmi 7A
 
@@ -85,7 +89,7 @@ Four threads gave me steadier replies in long sessions. With all eight cores bus
 
 ---
 
-![FileDNA fingerprint illustration](https://raw.githubusercontent.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/main/mobile/files.jpg)
+![FileDNA fingerprint illustration](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/files.jpg)
 
 ### 03 · FileDNA for Windows and Android
 
@@ -124,7 +128,7 @@ A signature gives me a starting point. To verify a duplicate, I compare the cont
 
 ## Lens of Uday
 
-![A road, fields and changing skies in Gaddamunugu](https://raw.githubusercontent.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/main/mobile/gallery.jpg)
+![A road, fields and changing skies in Gaddamunugu](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/gallery.jpg)
 
 I photograph the changing light over **Gaddamunugu, India**. I built a [Three.js photo archive](https://github.com/Udaykiranjammula-alpha/lens_of_uday) to bring those photographs together.
 

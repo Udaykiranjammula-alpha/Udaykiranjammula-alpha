@@ -78,7 +78,7 @@ def build(data):
         text(x,1109,k,25,'#ccc','monospace','middle')
     text(480,1183,f'UPDATED  /  {stamp:%d %b %Y  %H:%M} IST',26,'#bbb','monospace','middle')
     svg.append('</svg>')
-    page=['# GitHub activity',f'Public GitHub calendar from **{start:%d %b %Y}** through **{end:%d %b %Y}**. Fetched {stamp:%d %b %Y at %H:%M} IST. The last day may be incomplete.','[Profile](https://github.com/Udaykiranjammula-alpha) · [Source calendar](https://github.com/users/Udaykiranjammula-alpha/contributions) · [Daily data](data/contributions.json)','![Rolling 365-day contribution heatmap](https://raw.githubusercontent.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/main/mobile/activity.png)','## At a glance',f'**{total:,} contributions** across **{active} active days**. The streak ending on the final calendar date is **{streak} days**. The longest streak within the window is **{longest} days**.',f'The last seven calendar days recorded **{week[0]}** contributions, compared with **{week[1]}** over the preceding seven.']
+    page=['# GitHub activity',f'Public GitHub calendar from **{start:%d %b %Y}** through **{end:%d %b %Y}**. Fetched {stamp:%d %b %Y at %H:%M} IST. The last day may be incomplete.','[Profile](https://github.com/Udaykiranjammula-alpha) · [Source calendar](https://github.com/users/Udaykiranjammula-alpha/contributions) · [Daily data](data/contributions.json)','![Rolling 365-day contribution heatmap](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/activity.png)','## At a glance',f'**{total:,} contributions** across **{active} active days**. The streak ending on the final calendar date is **{streak} days**. The longest streak within the window is **{longest} days**.',f'The last seven calendar days recorded **{week[0]}** contributions, compared with **{week[1]}** over the preceding seven.']
     if peak:
         page.append(f'Highest daily count: **{peak}** on {best_day:%d %B %Y}. In a tie, the earliest day is shown.')
     page.extend(['## Monthly totals','The first and last months include only days inside this window.','Month | Contributions | Active days | Peak day count\n---|---:|---:|---:\n'+'\n'.join(f'{k} | {sum(n for _,n in v)} | {sum(n>0 for _,n in v)} / {len(v)} | {max(n for _,n in v)}' for k,v in reversed(months))])
@@ -102,17 +102,21 @@ def mobile_summary(data):
         current = current+1 if count else 0
         longest = max(current, longest)
     peak, value = max(days, key=lambda pair:pair[1])
-    raw = 'https://raw.githubusercontent.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/main/mobile/'
+    raw = 'https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/'
     version = stamp.strftime('%Y%m%d%H%M')
     last = days[-1][0]
     rows = []
     for i in range(4):
         chunk = days[-28:][7*i:7*i+7]
-        marks = ''.join('▁▂▄▆█'[sum(n>=x for x in (1,5,10,20))] for _,n in chunk)
+        marks = ''.join('·░▒▓█'[sum(n>=x for x in (1,5,10,20))] for _,n in chunk)
         rows.append(f"{chunk[0][0]:%d %b} | `{marks}` | {sum(n for _,n in chunk)}")
     return '\n'.join([
         f"**{sum(n for _,n in days):,} contributions** · **{current}-day streak**",
         '',
+        '### Last four weeks', '',
+        'From | 7 days | Total', '---|---|---:', *rows, '',
+        'One square per day, left to right. `·` 0 · `░` 1–4 · `▒` 5–9 · `▓` 10–19 · `█` 20+',
+        '', '[Open the full 365-day heatmap](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/mobile/activity.png)', '',
         f"![365-day contribution heatmap]({raw}activity.png?v={version})",
         '',
         "Last 365 days | Count", "---|---:",
@@ -123,10 +127,7 @@ def mobile_summary(data):
         f"Previous 7 days | {sum(n for _,n in days[-14:-7])}",
         f"Last 30 days | {sum(n for _,n in days[-30:])}",
         f"{last:%B} so far | {sum(n for d,n in days if d.month==last.month and d.year==last.year)}",
-        '', '### Last four weeks', '',
-        'From | Daily activity | Total', '---|---|---:', *rows, '',
-        'Each bar is one day, from left to right. Heights start at 0, 1, 5, 10 and 20 contributions.',
-        '', '### Last 90 days','',
+        '', '### Last 90 days','', '[Open the 90-day chart](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/mobile/orbit.png)', '',
         f"![One ray per day, clockwise from the top]({raw}orbit.png?v={version})",
         '',
         f"**{sum(n for _,n in days[-90:])} contributions** on **{sum(n>0 for _,n in days[-90:])} days**. Longer rays represent more activity.",
