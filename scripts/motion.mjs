@@ -87,6 +87,9 @@ function file(t){
  text(46,328,'EXTENSION   .jpg',24,silver);text(754,328,'HEADER   %PDF-',24,white,'end')
 }
 function render(name,fn,h,count){
+ const only=process.argv.find(arg=>arg.startsWith("--only="))
+ if(only && name!==only.slice(7))return
+ if(process.argv.includes('--print') && !['dial','lab','dusk','reel'].includes(name))return
  if(process.argv.includes('--studio') && !['wake','vinyl','arena','curb'].includes(name))return
  const dir=mkdtempSync(join(tmpdir(),'profile-motion-'))
  try{
@@ -97,7 +100,7 @@ function render(name,fn,h,count){
    if(!svg)execFileSync('rsvg-convert',[join(dir,i+'.svg'),'-o',join(dir,i+'.png')])
   }
   const ff=args=>execFileSync('ffmpeg',['-v','error','-y','-filter_complex_threads','1',...args],{stdio:'inherit'})
-  ff(['-framerate','25','-i',join(dir,svg?'%d.svg':'%d.png'),'-filter_complex','split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse=dither=none:diff_mode=rectangle','-loop','0','motion/'+name+'.gif'])
+  ff(['-framerate','25','-i',join(dir,svg?'%d.svg':'%d.png'),'-filter_complex','split[a][b];[a]palettegen=max_colors='+(name==='reel'?24:128)+'[p];[b][p]paletteuse=dither=none:diff_mode=rectangle','-loop','0','motion/'+name+'.gif'])
  }finally{rmSync(dir,{recursive:true,force:true})}
 }
 render('weeks',heat,584,360)
@@ -245,3 +248,129 @@ if(!process.argv.includes('--calendar')){
  render('arena',arena,392,200)
  render('curb',curb,398,175)
 }
+
+// 170 marks, one for each complete local run that fits in the measured wait.
+function dial(t){
+ const tau=2*Math.PI,us=Math.round(3754*Math.min(1,t/.775)),runs=Math.floor(us/22)
+ const polar=(r,a)=>[204+r*Math.cos(a),200+r*Math.sin(a)]
+ for(const r of [116,150,171])line('M'+(204-r)+' 200a'+r+' '+r+' 0 1 0 '+2*r+' 0a'+r+' '+r+' 0 1 0 -'+2*r+' 0','#383432',1)
+ for(let j=0;j<170;j++){
+  const a=tau*j/170-Math.PI/2
+  line('M'+polar(j%10?131:119,a)+'L'+polar(143,a),j<runs?white:'#4b4744',j%10?2:3)
+  if(j%10===0)dot(...polar(160,a),2.3,red)
+ }
+ packet(...polar(150,us/3754*tau-Math.PI/2),red)
+ text(204,213,runs,78,white,'middle','serif')
+ text(204,250,'LOCAL RUNS',19,silver,'middle')
+ text(410,84,'ESP32  /  TIME STUDY',22,red)
+ text(407,162,'One reply.',60,white,'start','serif')
+ text(410,213,'22 µs per local run',24,silver)
+ line('M412 247H755',dim,4)
+ line('M412 247h'+343*us/3754,red,4)
+ text(411,292,us.toLocaleString('en-US')+' / 3,754 µs',26,white)
+ text(411,340,us===3754?'14 µs left':'Slowed replay',22,silver)
+}
+function lab(t){
+ header('REDMI 7A','THREE SETUPS')
+ const stage=Math.floor(t*3),f=t*3-stage
+ rect(95,119,152,251,silver,20);rect(99,123,144,243,black,17)
+ line('M155 135h32M151 352h40',silver,4)
+ for(let j=0;j<4;j++){
+  const r=25+j*11
+  line('M'+(171-r)+' 232a'+r+' '+r+' 0 1 0 '+2*r+' 0a'+r+' '+r+' 0 1 0 -'+2*r+' 0',j===2?red:dim,1.5)
+ }
+ dot(171,232,12,red);dot(171,232,5,white)
+ const a=t*Math.PI*6
+ dot(171+47*Math.cos(a),232+47*Math.sin(a),4,white)
+ text(171,324,['DNS','SYNC','ALERT'][stage],20,white,'middle')
+ const labels=['AdGuard Home','Syncthing','Camera'],subs=['Filter a DNS query','Sync a file','Send a motion alert']
+ for(let j=0;j<3;j++){
+  const y=149+j*94, on=stage===j
+  const path='M247 243H303Q326 243 326 '+(243+(j-1)*24)+'V'+(243+(j-1)*70)+'Q326 '+y+' 350 '+y+'H412'
+  line(path,on?red:dim,2)
+  dot(412,y,6,on?white:dim)
+  text(450,y-1,labels[j],33,on?white:silver,'start','serif')
+  text(450,y+30,subs[j],20,on?red:silver)
+  if(on){
+   const p=ease(f/.86)
+   const x=p<.32?247+p/.32*79:p<.68?326:326+(p-.68)/.32*86
+   packet(x,243+(y-243)*Math.max(0,Math.min(1,(p-.32)/.36)),white)
+  }
+ }
+}
+// Original landscape drawn in layers. Smooth looping positions are periodic.
+function dusk(t){
+ const a=2*Math.PI*t, sun=556+3*Math.cos(a), sy=136+12*Math.sin(a)
+ s+='<defs><linearGradient id="twilight" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#080708"/><stop offset="1" stop-color="#bc4c32"/></linearGradient></defs>';rect(0,0,800,245,"url(#twilight)")
+ let seed=1951
+ function random(){seed=seed*16807%2147483647;return seed/2147483647}
+ for(let j=0;j<90;j++)dot(random()*800,random()*164,.45+random()*.65,silver,.6)
+ dot(sun,sy,87,'#45120f');dot(sun,sy,82,red)
+ for(let j=0;j<12;j++)line('M'+(sun-83)+' '+(sy+13+j*6)+'h166',black,1+j*.16,.67)
+ function crest(x,k){return 187+14*k+Math.sin(x*.015+k*3)*19+Math.cos(x*.033+k)*7+Math.sin(x*.07)*2}
+ for(let k=0;k<3;k++){
+  let d='M0 255'
+  for(let x=0;x<=800;x+=4)d+='L'+x+' '+crest(x,k)
+  s+='<path d="'+d+'V255Z" fill="'+['#4d3933','#2c2120','#100f0f'][k]+'"/>'
+  for(let x=0;x<800;x+=4)line('M'+x+' '+crest(x,k)+'l-6 '+(1+random()*16),white,.7,.32)
+ }
+ rect(0,246,800,144,'#130f10')
+ for(let j=0;j<225;j++){
+  const x=random()*800,y=248+random()*136
+  line('M'+x+' '+y+'h'+(2+random()*36),silver,.65,.28)
+ }
+ for(let j=0;j<18;j++){
+  const y=250+j*7, x=550+Math.sin(j*11+a)*14
+  line('M'+(x-8-j*.75)+' '+y+'h'+(16+j*1.5),j%4?red:white,1.65,.85)
+ }
+ function palm(x,y,h){
+  s+='<path d="M'+(x-6)+' '+y+'q20 -'+h/2+' 0 -'+h+'q28 '+h/2+' 13 '+h+'Z" fill="#080707"/>'
+  for(let j=0;j<10;j++){
+   const b=j*Math.PI/5,w=Math.cos(b)*h*.42,v=(Math.sin(b)*.24+.08)*h
+   for(let i=0;i<28;i++){
+    const p=i/28,xx=x+w*p,yy=y-h+v*p-h*.46*p*(1-p)
+    line('M'+xx+' '+yy+'l'+w*.08+' '+(3+Math.sin(p*Math.PI)*h*.1),black,2.2)
+   }
+  }
+ }
+ s+='<path d="M0 229Q240 232 437 390H0Z" fill="#080707"/>'
+ for(let j=0;j<130;j++){
+  const x=random()*365,y=232+x*x*.00082
+  line('M'+x+' '+y+'l'+(random()*12-6)+' -'+(random()*24),black,2)
+ }
+ palm(151,288,190);palm(80,266,141);palm(213,309,146)
+ for(let j=0;j<3;j++){
+  const x=302+j*36+45*Math.sin(a),y=104-13*j+8*Math.cos(a)
+  const h=6*Math.sin(4*a+j)
+  line('M'+(x-10)+' '+(y-h)+'q6 -2 10 '+h+'q4 '+(-2-h)+' 10 '+(-h),white,1.5)
+ }
+ text(29,344,'Gaddamunugu',42,white,'start','serif')
+ text(31,372,'ANDHRA PRADESH',16,silver)
+ line('M23 52V23H52M748 23H777V52M748 366H777V337',white,2)
+}
+if(!process.argv.includes('--calendar')){
+ render('dial',dial,400,200)
+ render('lab',lab,410,225)
+ render('dusk',dusk,390,156)
+}
+
+// A compact projectionist's title card for the standalone animation index.
+function reel(t){
+ const a=t*2*Math.PI
+ for(let i=0;i<21;i++){
+  rect(i*40-5,14,22,11,'#494442',2)
+  rect(i*40-5,265,22,11,'#494442',2)
+ }
+ const x=153,y=145
+ dot(x,y,108,dim);dot(x,y,105,black);dot(x,y,96,white);dot(x,y,90,'#ac9f8c')
+ for(let j=0;j<6;j++){
+  const b=a/3+j*Math.PI/3,u=x+61*Math.cos(b),v=y+61*Math.sin(b)
+  dot(u,v,23,white);dot(u,v,19,black)
+ }
+ dot(x+101*Math.cos(a),y+101*Math.sin(a),4,red);dot(x,y,29,black);dot(x,y,18,red);dot(x,y,7,white)
+ text(302,90,'JAMMULA UDAY KIRAN',24,silver)
+ text(294,170,'In Motion',86,white,'start','serif')
+ line('M302 209H746',dim,3);line('M302 209h'+444*t,red,3)
+ dot(302+444*t,209,5,white)
+}
+if(!process.argv.includes('--calendar'))render('reel',reel,290,150)

@@ -6,7 +6,7 @@
 
 I study computer science at KL University. I build [ZOR](#zor), run neural networks on microcontrollers and turn old phones into servers. I’m looking for an **embedded software or systems internship**. [Email me](mailto:2500031243@kluniversity.in)
 
-[ZOR Gallery · 5 projects](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/ZOR.md) · [Engineering notes](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md) · [Code index](#where-to-start-in-the-code)
+**[In Motion · 13 films](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/MOTION.md)** · [ZOR Gallery](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/ZOR.md) · [Engineering notes](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md) · [Code index](#where-to-start-in-the-code)
 
 <!-- headline:start -->
 **839 contributions** in 365 days · [118 in the last 7 days](#twelve-weeks-of-code) · 7/7 days active
@@ -18,7 +18,9 @@ I study computer science at KL University. I build [ZOR](#zor), run neural netwo
 >
 > In one test, an ESP32 ran my model in **22 µs**. The round trip to a second board took **3,754 µs**, enough time for **170 local runs**.
 >
-> **What would you change first?** [Speed up the worker](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#faster-worker) · [Change the wait loop](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#wait-loop) · [Batch inputs](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#batch-size)
+![Slowed ESP32 timing comparison with one mark per 22 microseconds and 170 complete local runs](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/dial.gif)
+
+**What would you change first?** [Speed up the worker](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#faster-worker) · [Change the wait loop](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#wait-loop) · [Batch inputs](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#batch-size)
 
 ## Twelve weeks of code
 
@@ -181,14 +183,19 @@ A Word document can use a ZIP container. The header alone can’t tell me whethe
 
 [Browse all repositories](https://github.com/Udaykiranjammula-alpha?tab=repositories)
 
-**The Redmi home lab**  
-The same phone has a battery, a camera and Wi-Fi. I’ve explored three other uses for it.
+### The Redmi home lab
+
+A Redmi 7A already has a camera, Wi-Fi and a battery. I tried three separate ways to use that hardware after its life as a daily phone.
+
+![Three separate Redmi setups for DNS filtering, folder sync and camera alerts](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/lab.gif)
 
 - [Home server](https://github.com/Udaykiranjammula-alpha/Redmi-7A-Turned-Home-Server-AdBlocker) — Filter DNS requests across a home network with AdGuard Home.
 - [Private vault](https://github.com/Udaykiranjammula-alpha/Redmi-7A-Private-Cloud-Syncthing-Vault) — Keep folders in sync between devices with Syncthing.
 - [Camera node](https://github.com/Udaykiranjammula-alpha/Redmi-7A-AI-Smart-Security-Camera) — Send motion alerts to Telegram.
 
-**Desktop and application development**
+**What happens when Wi-Fi drops?** A DNS client needs an answer now, a folder can catch up later, and a late camera notification might be useless. [See how I’d test each setup](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#redmi-home-lab).
+
+### Desktop and application development
 
 - [TITAN](https://github.com/Udaykiranjammula-alpha/titan-monitor-ultimate) — Track Windows resource usage, review history in SQLite and set alerts for sustained load.
 - [Uday OS](https://github.com/Udaykiranjammula-alpha/uday-os) — Explore a portfolio through a simulated phone interface.
@@ -253,6 +260,10 @@ Updated 21 Dec 2026 at 20:38 IST. Checked hourly. The latest day may be incomple
 ![A road, fields and changing skies in Gaddamunugu](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/gallery.jpg)
 
 I photograph the changing light over Gaddamunugu, India. For [Lens of Uday](https://github.com/Udaykiranjammula-alpha/lens_of_uday), I built a Three.js gallery that keeps the photographs, fonts and rendering library together. The main collection still works without a connection to the live photo feed.
+
+![Last light, an animated illustration of birds crossing a vermilion sunset above palms and water](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/dusk.gif)
+
+*Last light* · An illustrated view inspired by Gaddamunugu. [Watch the loop](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/motion/dusk.gif) · [How the gallery loads](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#photography)
 
 ## Get in touch
 

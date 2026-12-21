@@ -261,6 +261,20 @@ The last two cases matter. The engine can return `mismatch: false` when it lacks
 
 [FileDNA](https://github.com/Udaykiranjammula-alpha/file-dna) · [Signature reader](https://github.com/Udaykiranjammula-alpha/file-dna/blob/dae12a96b268c2cfb8f2ae2d9a0501db208146ca/electron/services/forensic-engine.js#L133-L190) · [Extension rules](https://github.com/Udaykiranjammula-alpha/file-dna/blob/dae12a96b268c2cfb8f2ae2d9a0501db208146ca/electron/services/forensic-engine.js#L205-L251) · [Inspector screenshot](https://github.com/Udaykiranjammula-alpha/file-dna/blob/main/docs/screenshots/filedna-inspector-forensics.png)
 
+## Redmi home lab
+
+**Three jobs for a phone with 2 GB of RAM.** Each setup has its own definition of a successful recovery. These are proposed checks for the separate projects.
+
+| Project | Test | Evidence to collect |
+| --- | --- | --- |
+| AdGuard Home | Reconnect a test client and request an uncached domain. | Compare the client response with the phone’s query log. |
+| Syncthing | Edit a disposable document on one device while disconnected, then reconnect. | Compare the contents and time until both copies agree. |
+| Camera | Trigger a test event before disconnecting, then repeat while offline. | Compare the event and delivery times and record any missing alert. |
+
+I’d also repeat each check with the screen off. If an alert disappears, the event time and the delivery time help distinguish a camera problem from a delivery delay.
+
+[Watch the three setups](motion/lab.gif) · [Project links](#project-archive)
+
 ## Project archive
 
 **The Redmi home lab**  
@@ -280,6 +294,12 @@ The same phone has a battery, a camera and Wi-Fi. I’ve explored three other us
 ## Photography
 
 [**Lens of Uday**](https://github.com/Udaykiranjammula-alpha/lens_of_uday) is a photographic archive of Gaddamunugu. The Three.js gallery keeps the core collection local, so a slow photo feed doesn’t block the exhibition.
+
+### Two ways to handle time
+
+For a gallery, the photographs already on the page matter more than the next feed update. The live section requests recent posts when a visitor approaches it. While the page stays visible, it checks again every five minutes. I keep that work separate from the permanent collection.
+
+For [Last light](motion/dusk.gif), I drew the palms, hills and shoreline as fixed layers. The birds follow a repeating flight path. Thin strokes of reflected light shift at different points in the cycle, so the water moves independently of the sun. The scene is an illustration inspired by the place.
 
 ## Contact
 

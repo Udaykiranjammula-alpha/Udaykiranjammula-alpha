@@ -1,0 +1,42 @@
+![A film reel turns beside the title In Motion](motion/reel.gif)
+
+# Jammula Uday Kiran · In Motion
+
+[Profile](README.md) · [Text edition](NOTES.md) · [Project illustrations](ZOR.md)
+
+Open a title to play a single loop. Start with **One reply** to see why I kept a neural network on one chip.
+
+## On the bench
+
+| Film | What to watch |
+| --- | --- |
+| [01 · One reply](motion/dial.gif) | Every mark is 22 µs. The dial fills before the reply arrives. |
+| [02 · Across the radio](motion/radio.gif) | Follow the input out and eight activations back. |
+| [03 · Pocket server](motion/phone.gif) | The browser sends a prompt. The phone generates tokens. |
+| [04 · Borrowed name](motion/header.gif) | Read the first five bytes of a PDF renamed as a JPEG. |
+| [05 · Three lives](motion/lab.gif) | One Redmi, three separate home lab projects. |
+
+[Reproduce the timing](NOTES.md#replay-the-timing) · [Compare file signatures](NOTES.md#filedna) · [Test the home lab](NOTES.md#redmi-home-lab)
+
+## ZOR
+
+The opening mark leads into five illustrated studies. The timing examples use simulated data. The street scene illustrates a proposed movement test.
+
+| Film | What to watch |
+| --- | --- |
+| [06 · Orbit](motion/zor.gif) | Follow the red light around the letter O. |
+| [07 · Two peaks](motion/sentinel.gif) | The height matches. The duration changes. |
+| [08 · Four in a row](motion/wake.gif) | One quiet reading resets the counter. |
+| [09 · The pause](motion/vinyl.gif) | The lyric waits for the record to turn again. |
+| [10 · First word](motion/arena.gif) | The model that starts later finishes earlier. |
+| [11 · The other door](motion/curb.gif) | A wall blocks the preferred exit. |
+
+[Open the ZOR gallery](ZOR.md) · [Read the test cases](NOTES.md#zor-sentinel)
+
+## Time and place
+
+[12 · Twelve weeks](motion/weeks.gif) moves across 84 days of my GitHub activity. Each column covers seven days. [Read the daily counts](ACTIVITY.md#daily-counts).
+
+[13 · Last light](motion/dusk.gif) closes the collection with an illustrated landscape inspired by Gaddamunugu. Watch the birds, the sun and the reflection move at different speeds. [See the photography project](https://github.com/Udaykiranjammula-alpha/lens_of_uday).
+
+[Opening reel](motion/reel.gif) · [Animation source](scripts/motion.mjs) · [Back to the profile](README.md)

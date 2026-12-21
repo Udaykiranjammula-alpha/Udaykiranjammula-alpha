@@ -76,7 +76,7 @@ class ProfileEdition(unittest.TestCase):
 
     def test_direct_images(self):
         urls = re.findall(r'!\[[^]]+\]\(([^)]+)\)', MAIN)
-        self.assertEqual(len(urls), 22)
+        self.assertEqual(len(urls), 25)
         urls = [url for url in urls if '/motion/' not in url]
         self.assertEqual(len(urls), 12)
         banners = {'sentinel.jpg', 'sorzor.jpg', 'music.jpg', 'ai.jpg', 'amaravati.jpg'}
@@ -142,7 +142,7 @@ class ProfileEdition(unittest.TestCase):
         pulse = runpy.run_path(str(ROOT / 'scripts/activity.py'))['pulse']
         self.assertIn(pulse(data), MAIN)
         self.assertIn('**84 contributions**', pulse(dict(data, days=[dict(d, count=1) for d in data['days']])))
-        for name in ('weeks', 'phone', 'radio', 'header', 'zor', 'sentinel', 'wake', 'vinyl', 'arena', 'curb'):
+        for name in ('weeks', 'phone', 'radio', 'header', 'zor', 'sentinel', 'wake', 'vinyl', 'arena', 'curb', 'dial', 'lab', 'dusk'):
             self.assertIn('@main/motion/' + name + '.gif', MAIN)
             raw = (ROOT / 'motion' / (name + '.gif')).read_bytes()
             self.assertTrue(raw.startswith(b'GIF89a'))
@@ -160,6 +160,25 @@ class ProfileEdition(unittest.TestCase):
             self.assertEqual(MAIN.count(f'@main/{path}'), 1)
             size += (ROOT / path).stat().st_size
         self.assertLess(size, 1100000)
+
+    def test_motion_gallery(self):
+        page = (ROOT / 'MOTION.md').read_text()
+        films = re.findall(r'@main/(motion/[a-z]+\.gif)', MAIN)
+        self.assertEqual(len(set(films)), 13)
+        self.assertEqual(set(re.findall(r'\((motion/[a-z]+\.gif)\)', page)), set(films) | {'motion/reel.gif'})
+        self.assertIn('/blob/main/MOTION.md)', MAIN)
+        self.assertLess(sum((ROOT / f).stat().st_size for f in films), 3500000)
+        reel = (ROOT / 'motion/reel.gif').read_bytes()
+        self.assertTrue(reel.startswith(b'GIF89a'))
+        self.assertGreaterEqual(reel.count(bytes.fromhex('21f904')), 150)
+        for dest in re.findall(r'\]\(([^)]+)\)', page):
+            if dest.startswith('https://'):
+                continue
+            filename, _, anchor = dest.partition('#')
+            path = ROOT / filename
+            self.assertTrue(path.is_file(), filename)
+            if anchor:
+                self.assertIn('## ' + anchor.replace('-', ' '), path.read_text().lower())
 
     def test_artwork(self):
         self.assertEqual(len(CARDS), 14)
