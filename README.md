@@ -1,12 +1,14 @@
-![Jammula Uday Kiran](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/cover.jpg)
+![Jammula Uday Kiran](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/signature.gif)
 
 # Jammula Uday Kiran
+
+**[▶ Watch Signal](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/signal.mp4)** · 30 seconds · Original score · [Silent edition](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/MOTION.md)
 
 **Embedded systems · Local AI · Guntur, India**
 
 I study computer science at KL University. I build [ZOR](#zor), run neural networks on microcontrollers and turn old phones into servers. I’m looking for an **embedded software or systems internship**. [Email me](mailto:2500031243@kluniversity.in)
 
-**[In Motion · 13 films](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/MOTION.md)** · [ZOR Gallery](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/ZOR.md) · [Engineering notes](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md) · [Code index](#where-to-start-in-the-code)
+[Animation index](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/MOTION.md#on-the-bench) · [ZOR Gallery](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/ZOR.md) · [Engineering notes](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md) · [Code index](#where-to-start-in-the-code)
 
 <!-- headline:start -->
 **840 contributions** in 365 days · [119 in the last 7 days](#twelve-weeks-of-code) · 7/7 days active
@@ -68,7 +70,7 @@ A knock on the desk can be louder than my voice. Sorzor samples the room, then w
 
 **Watch the counter reset.** A single reading of 2,200 gets one mark. Later, four quieter readings in a row clear the 1,600 threshold. Duration matters as much as volume.
 
-[Work through the microphone example](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#sorzor) · [Read the Kotlin code](https://github.com/Udaykiranjammula-alpha/sorzor/blob/60662768e47f0152a65659820f4651d78e07c23a/app/src/main/java/com/uday/phoneai/service/VoiceInputHelper.kt#L64-L90)
+[Watch Resonance](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/motion/resonance.gif) · [Microphone example](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#sorzor) · [Read the Kotlin code](https://github.com/Udaykiranjammula-alpha/sorzor/blob/60662768e47f0152a65659820f4651d78e07c23a/app/src/main/java/com/uday/phoneai/service/VoiceInputHelper.kt#L64-L90)
 
 ### ZOR Music
 
@@ -110,7 +112,7 @@ I’m building a city inspired by Andhra Pradesh. My street test starts on foot,
 
 **What if the door faces a wall?** The cross marks the blocked exit. The dot shows the route I’d test on the opposite side. A clear landing spot still needs enough room for the first step.
 
-[Read the movement checks](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#zor-amaravati)
+[Watch The Avenue](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/motion/avenue.gif) · [Movement checks](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#zor-amaravati)
 
 ## Selected work
 
@@ -269,6 +271,6 @@ I photograph the changing light over Gaddamunugu, India. For [Lens of Uday](http
 
 If you’re hiring an intern or testing a model on unusual hardware, I’d love to hear what you’re building. Tell me which device you’re using and where it starts to struggle.
 
-[2500031243@kluniversity.in](mailto:2500031243@kluniversity.in) · [Technical notes](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md) · [Portrait](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/mobile/portrait.jpg)
+[2500031243@kluniversity.in](mailto:2500031243@kluniversity.in) · [Technical notes](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md) · [Portrait](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/mobile/portrait.jpg) · [Static cover](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/mobile/cover.jpg)
 
 [Back to the top](#jammula-uday-kiran) · [ZOR](#zor) · [Activity](#github-activity)

@@ -4,7 +4,37 @@
 
 [Profile](README.md) · [Text edition](NOTES.md) · [Project illustrations](ZOR.md)
 
-Open a title to play a single loop. Start with **One reply** to see why I kept a neural network on one chip.
+## Signal
+
+**[Play the film with sound](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/signal.mp4)** · [MP4 on GitHub](motion/signal.mp4) · 30 seconds
+
+A red pulse moves through four things I work with. A clock measures it, a chip carries it, a microphone hears it and a street turns it into light.
+
+### Silent edition
+
+Open a scene to watch it loop. The first two links below use the engineering diagrams to explain the measurements in the film. The last three are animated cuts.
+
+| Start | Scene |
+| --- | --- |
+| 00:00 | [Time](motion/dial.gif) · A single ESP32 runs the model in 22 microseconds. |
+| 00:06 | [Compute](motion/radio.gif) · The reply takes 3,754 microseconds. That interval fits 170 complete local runs. |
+| 00:12 | [Resonance](motion/resonance.gif) · Four readings above the threshold open Sorzor’s speech gate. |
+| 00:18 | [The Avenue](motion/avenue.gif) · Street lamps pass on a drive into an imagined Amaravati at dusk. |
+| 00:24 | [Signature](motion/signature.gif) · The pulse runs below my name and around the aperture. |
+
+The voice and street scenes are illustrations. The chip is an exploded diagram drawn for the film. The timings come from [one recorded benchmark](NOTES.md#esp32-timing).
+
+### How the film was made
+
+Each scene lasts six seconds. The score runs at 80 beats per minute, so every cut lands on an eight-beat boundary. A low pulse marks the clock, short bell tones build up during the voice and street scenes, and the last chord fades under the portrait.
+
+[Scene and score source](scripts/signal.cjs) · [Video export](scripts/film.sh) · [Silent loop export](scripts/cuts.sh)
+
+To render locally, use Node.js with `@napi-rs/canvas@0.1.100`, FFmpeg with libx264, Playfair Display Italic and DejaVu Sans Mono. From the repository root run `bash scripts/film.sh Signal.mp4` for the master and web copy, then `bash scripts/cuts.sh` for the GIFs. These commands replace the corresponding rendered files in `motion/`.
+
+## Animation index
+
+Open any title for an individual loop.
 
 ## On the bench
 

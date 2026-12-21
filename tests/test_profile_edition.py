@@ -78,7 +78,7 @@ class ProfileEdition(unittest.TestCase):
         urls = re.findall(r'!\[[^]]+\]\(([^)]+)\)', MAIN)
         self.assertEqual(len(urls), 25)
         urls = [url for url in urls if '/motion/' not in url]
-        self.assertEqual(len(urls), 12)
+        self.assertEqual(len(urls), 11)
         banners = {'sentinel.jpg', 'sorzor.jpg', 'music.jpg', 'ai.jpg', 'amaravati.jpg'}
         self.assertTrue(banners <= {url.split('/')[-1] for url in urls})
         total = art_bytes = 0
@@ -107,7 +107,9 @@ class ProfileEdition(unittest.TestCase):
         data = json.loads((ROOT / 'data/contributions.json').read_text())
         headline = runpy.run_path(str(ROOT / 'scripts/activity.py'))['headline']
         intro = MAIN.split('## ZOR')[0]
-        self.assertIn('/mobile/cover.jpg)', intro)
+        self.assertIn('/motion/signature.gif)', intro)
+        self.assertIn('/mobile/cover.jpg)', MAIN)
+        self.assertIn('/motion/signal.mp4)', intro)
         self.assertIn(headline(data), intro)
         self.assertIn('170 local runs', intro)
         self.assertIn('/motion/weeks.gif?', intro)
@@ -150,6 +152,19 @@ class ProfileEdition(unittest.TestCase):
             self.assertGreaterEqual(raw.count(bytes.fromhex('21f904')), 150)
             self.assertLess(len(raw), 512000)
 
+    def test_film(self):
+        for name, budget in [('signature', 700000), ('resonance', 3300000), ('avenue', 1500000)]:
+            raw = (ROOT / 'motion' / (name + '.gif')).read_bytes()
+            self.assertLess(len(raw), budget)
+            self.assertTrue(raw.startswith(b'GIF89a'))
+            self.assertIn(b'NETSCAPE2.0', raw)
+            self.assertGreaterEqual(raw.count(bytes.fromhex('21f904')), 150)
+        movie = (ROOT / 'motion/signal.mp4').read_bytes()
+        self.assertEqual(movie[4:8], b'ftyp')
+        self.assertLess(movie.index(b'moov'), movie.index(b'mdat'))
+        self.assertIn(b'avc1', movie)
+        self.assertIn(b'mp4a', movie)
+
     def test_studio(self):
         gallery = (ROOT / 'ZOR.md').read_text()
         self.assertIn('## Motion index', gallery)
@@ -164,10 +179,10 @@ class ProfileEdition(unittest.TestCase):
     def test_motion_gallery(self):
         page = (ROOT / 'MOTION.md').read_text()
         films = re.findall(r'@main/(motion/[a-z]+\.gif)', MAIN)
-        self.assertEqual(len(set(films)), 13)
-        self.assertEqual(set(re.findall(r'\((motion/[a-z]+\.gif)\)', page)), set(films) | {'motion/reel.gif'})
+        self.assertEqual(len(set(films)), 14)
+        self.assertEqual(set(re.findall(r'\((motion/[a-z]+\.gif)\)', page)), set(films) | {'motion/reel.gif', 'motion/avenue.gif', 'motion/resonance.gif'})
         self.assertIn('/blob/main/MOTION.md)', MAIN)
-        self.assertLess(sum((ROOT / f).stat().st_size for f in films), 3500000)
+        self.assertLess(sum((ROOT / f).stat().st_size for f in films if f != 'motion/signature.gif'), 3500000)
         reel = (ROOT / 'motion/reel.gif').read_bytes()
         self.assertTrue(reel.startswith(b'GIF89a'))
         self.assertGreaterEqual(reel.count(bytes.fromhex('21f904')), 150)
