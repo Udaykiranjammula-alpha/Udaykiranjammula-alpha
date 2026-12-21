@@ -136,11 +136,31 @@ def mobile_summary(data):
     ])
 
 
+def pulse(data):
+    days = calendar(data)[-84:]
+    stamp = datetime.fromisoformat(data['fetched_at'].replace('Z','+00:00')).astimezone(IST)
+    total = lambda span: sum(n for _, n in span)
+    weeks = [days[i:i+7] for i in range(0, 84, 7)]
+    best = max(weeks, key=total)
+    repo = 'Udaykiranjammula-alpha/Udaykiranjammula-alpha'
+    return '\n\n'.join([
+        f"**{total(days):,} contributions** across **{sum(n>0 for _,n in days)} active days** · [Full year](#github-activity)",
+        f"![Each column shows seven days of GitHub contributions, starting with the oldest on the left](https://cdn.jsdelivr.net/gh/{repo}@main/motion/weeks.gif?v={stamp:%Y%m%d%H%M})",
+        f"**Last 7 days** · {total(weeks[-1])} contributions, compared with {total(weeks[-2])} the week before. "
+        f"The busiest column was **{best[0][0]:%d %b} – {best[-1][0]:%d %b}** with **{total(best)}**.",
+        f"[Open animation](https://github.com/{repo}/blob/main/motion/weeks.gif) · [Daily counts](https://github.com/{repo}/blob/main/ACTIVITY.md) · Snapshot {stamp:%d %b, %H:%M} IST. Checked hourly. Today is partial."
+    ])
+
+
 def update_readme(data):
     path = ROOT/'README.md'
-    before, block = path.read_text(encoding='utf8').split('<!-- activity:start -->')
-    _, after = block.split('<!-- activity:end -->')
-    path.write_text(before+'<!-- activity:start -->\n'+mobile_summary(data)+'\n<!-- activity:end -->'+after, encoding='utf8')
+    text = path.read_text(encoding='utf8')
+    for key, render in [('pulse', pulse), ('activity', mobile_summary)]:
+        start, end = f'<!-- {key}:start -->', f'<!-- {key}:end -->'
+        before, block = text.split(start)
+        _, after = block.split(end)
+        text = before + start + '\n' + render(data) + '\n' + end + after
+    path.write_text(text, encoding='utf8')
 
 
 if __name__ == '__main__':

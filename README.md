@@ -10,6 +10,18 @@ I’m looking for **embedded software and systems engineering internships**. I�
 
 [Email me](mailto:2500031243@kluniversity.in) · [Engineering notes](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md) · [GitHub activity](#github-activity) · [All repositories](https://github.com/Udaykiranjammula-alpha?tab=repositories)
 
+## Twelve weeks of code
+
+<!-- pulse:start -->
+**798 contributions** across **53 active days** · [Full year](#github-activity)
+
+![Each column shows seven days of GitHub contributions, starting with the oldest on the left](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/weeks.gif?v=202612211528)
+
+**Last 7 days** · 106 contributions, compared with 93 the week before. The busiest column was **24 Nov – 30 Nov** with **157**.
+
+[Open animation](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/motion/weeks.gif) · [Daily counts](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/ACTIVITY.md) · Snapshot 21 Dec, 15:28 IST. Checked hourly. Today is partial.
+<!-- pulse:end -->
+
 ## Selected work
 
 ### [01 · Distributed inference on ESP32](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator)
@@ -18,7 +30,11 @@ I’m looking for **embedded software and systems engineering internships**. I�
 
 **Would a second processor make the model faster?** I wrote a small INT8 neural network in C++ and split its 16 hidden neurons evenly across two boards. I also ran the whole network on one board so I could check both speed and correctness.
 
-All four outputs matched. The timing surprised me.
+![ESP-NOW carries an input vector to the worker and eight activations back](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/radio.gif)
+
+The first board computes its half **before** it sends the input. While it waits for the other eight values, it calls `delay(1)` between checks. That wait shows up in the turnaround time.
+
+Both versions returned `151, 137, 153, 124`. Here’s what I measured in that run.
 
 | Measured step | Time |
 | --- | ---: |
@@ -38,7 +54,9 @@ That 3,754 µs already includes the remote computation. The wait was long enough
 
 I used **Qwen2.5 0.5B Instruct** with llama.cpp in Termux. With Q2_K weights and a 2,048-token context, I observed roughly **450–600 MB** of process memory.
 
-The harder limit was heat. All eight cores could work on a reply, but the phone slowed down during longer sessions. I made **four threads** the default for steadier performance.
+![A browser sends a prompt over Wi-Fi and the phone returns generated tokens](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/phone.gif)
+
+**Why four threads on an eight-core phone?** The harder limit was heat. All eight cores could work on a reply, but the phone slowed down during longer sessions. I made **four threads** the default for steadier performance.
 
 [Inspect the launch settings](https://github.com/Udaykiranjammula-alpha/uday-ai-local-server/blob/bb6058e7ca0a2e0428258c9974f0dca1de28a525/server/start-server.sh#L11-L29) · [Read the observations](https://github.com/Udaykiranjammula-alpha/uday-ai-local-server#15-performance-observations) · [Follow a prompt](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/assets/flow.svg)
 
@@ -47,6 +65,10 @@ The harder limit was heat. All eight cores could work on a reply, but the phone 
 ![FileDNA fingerprint illustration](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/files.jpg)
 
 **When should a file inspector warn you?** A PDF renamed to `holiday.jpg` is a straightforward mismatch. A Word document that starts with ZIP bytes is a more interesting case.
+
+![A scan of holiday.jpg reveals the five opening bytes of a PDF](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/header.gif)
+
+The first five bytes of the renamed PDF still read `25 50 44 46 2D`. Read them as text and you get `%PDF-`. Changing the filename leaves that signature intact.
 
 The desktop inspector reads up to 512 bytes and checks known signatures. It also knows which extensions can share a container. Here’s how the same four bytes lead to two different decisions.
 

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/update-contributions.yml", "scripts/activity.py", "scripts/render_orbit.py", "scripts/fetch_contributions.py"]
+    paths: [".github/workflows/update-contributions.yml", "scripts/activity.py", "scripts/motion.mjs", "scripts/render_orbit.py", "scripts/fetch_contributions.py"]
 
 concurrency:
   group: update-contributions
@@ -29,13 +29,14 @@ jobs:
       - run: python scripts/activity.py
       - name: Export phone-friendly charts
         run: |
-          if ! command -v rsvg-convert >/dev/null; then
+          if ! command -v rsvg-convert >/dev/null || ! command -v ffmpeg >/dev/null; then
             sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends librsvg2-bin
+            sudo apt-get install -y --no-install-recommends librsvg2-bin ffmpeg fonts-dejavu-core
           fi
           for name in activity orbit; do
             rsvg-convert --width 960 "assets/$name.svg" -o "mobile/$name.png"
           done
+      - run: node scripts/motion.mjs --calendar
       - run: python tests/test_profile_edition.py
       - name: Commit generated updates when changed
         run: |
@@ -43,12 +44,12 @@ jobs:
             echo "Contribution counts unchanged."
             exit 0
           fi
-          if git diff --quiet -- data/contributions.json assets/contrib-heatmap.svg assets/orbit.svg assets/activity.svg ACTIVITY.md mobile/activity.png mobile/orbit.png README.md; then
+          if git diff --quiet -- data/contributions.json assets/contrib-heatmap.svg assets/orbit.svg assets/activity.svg ACTIVITY.md mobile/activity.png mobile/orbit.png motion/weeks.gif README.md; then
             echo "No generated changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/contributions.json assets/contrib-heatmap.svg assets/orbit.svg assets/activity.svg ACTIVITY.md mobile/activity.png mobile/orbit.png README.md
+          git add data/contributions.json assets/contrib-heatmap.svg assets/orbit.svg assets/activity.svg ACTIVITY.md mobile/activity.png mobile/orbit.png motion/weeks.gif README.md
           git commit -m "chore: update contribution heatmap"
           git push
