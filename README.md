@@ -10,6 +10,8 @@ I study computer science at KL University. I build [ZOR](#zor), run neural netwo
 
 <!-- headline:start -->
 **834 contributions** in 365 days · [113 in the last 7 days](#twelve-weeks-of-code) · 7/7 days active
+
+*Snapshot 21 Dec, 16:04 IST · [GitHub calendar](https://github.com/Udaykiranjammula-alpha#js-contribution-activity-description)*
 <!-- headline:end -->
 
 > **I gave a neural network a second processor. It got slower.**

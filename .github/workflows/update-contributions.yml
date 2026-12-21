@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/update-contributions.yml", "scripts/activity.py", "scripts/motion.mjs", "scripts/render_orbit.py", "scripts/fetch_contributions.py"]
+    paths: ["README.md", ".github/workflows/update-contributions.yml", "scripts/activity.py", "scripts/motion.mjs", "scripts/render_orbit.py", "scripts/fetch_contributions.py"]
 
 concurrency:
   group: update-contributions
@@ -17,6 +17,7 @@ permissions:
 
 jobs:
   refresh:
+    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

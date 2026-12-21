@@ -138,12 +138,14 @@ def mobile_summary(data):
 
 def headline(data):
     days = calendar(data)
+    stamp = datetime.fromisoformat(data['fetched_at'].replace('Z','+00:00')).astimezone(IST)
     year = sum(n for _, n in days)
     week = sum(n for _, n in days[-7:])
     active = sum(n > 0 for _, n in days[-7:])
     return (f'**{year:,} contributions** in 365 days · '
             f'[{week:,} in the last 7 days](#twelve-weeks-of-code) · '
-            f'{active}/7 days active')
+            f'{active}/7 days active\n\n'
+            f'*Snapshot {stamp:%d %b, %H:%M} IST · [GitHub calendar](https://github.com/Udaykiranjammula-alpha#js-contribution-activity-description)*')
 
 
 def pulse(data):
