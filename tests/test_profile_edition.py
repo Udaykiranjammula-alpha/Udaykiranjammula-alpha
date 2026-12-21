@@ -101,6 +101,20 @@ class ProfileEdition(unittest.TestCase):
             self.assertIn(item, MAIN)
         self.assertNotRegex(MAIN, r'(?i)github.com/Udaykiranjammula-alpha/(zor-music|zor-ai-v2)')
 
+    def test_profile_opening(self):
+        import json
+        import runpy
+        data = json.loads((ROOT / 'data/contributions.json').read_text())
+        headline = runpy.run_path(str(ROOT / 'scripts/activity.py'))['headline']
+        intro = MAIN.split('## ZOR')[0]
+        self.assertIn('/mobile/cover.jpg)', intro)
+        self.assertIn(headline(data), intro)
+        self.assertIn('170 local runs', intro)
+        sample = dict(data, days=[dict(d, count=2) for d in data['days']])
+        self.assertIn('730 contributions', headline(sample))
+        self.assertIn('14 in the last 7 days', headline(sample))
+        self.assertIn('7/7 days active', headline(sample))
+
     def test_gallery(self):
         gallery = (ROOT / 'ZOR.md').read_text(encoding='utf-8')
         self.assertIn('/blob/main/ZOR.md)', MAIN)

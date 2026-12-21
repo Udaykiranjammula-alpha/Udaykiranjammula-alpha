@@ -1,16 +1,22 @@
-![Jammula Uday Kiran](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/portrait.jpg)
+![Jammula Uday Kiran](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/mobile/cover.jpg)
 
 # Jammula Uday Kiran
 
-**[ZOR Gallery · 5 illustrated projects](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/ZOR.md)**
+**Embedded systems · Local AI · Guntur, India**
 
-**B.Tech Computer Science · KL University · Guntur, India**
+I build [ZOR](#zor) and study computer science at KL University. I’m looking for an embedded software or systems internship. [Email me](mailto:2500031243@kluniversity.in)
 
-I write software for small machines and build tools to see where their time goes. My favorite result so far came from two ESP32s. **One board could run the whole neural network 170 times while it waited for the other to reply.**
+[ZOR Gallery · 5 projects](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/ZOR.md) · [Engineering notes](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md) · [Heatmap](#twelve-weeks-of-code)
 
-I’m building **[ZOR](#zor)** and looking for **embedded software and systems engineering internships**.
+<!-- headline:start -->
+**831 contributions** in 365 days · [110 in the last 7 days](#twelve-weeks-of-code) · 7/7 days active
+<!-- headline:end -->
 
-[Email me](mailto:2500031243@kluniversity.in) · [Heatmap](#twelve-weeks-of-code) · [Experiments](#selected-work) · [Engineering notes](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md)
+> **I added a second processor. My neural network got slower.**
+>
+> One ESP32 ran the whole model in **22 µs**. Sending half the work to another board and waiting for its reply took **3,754 µs**. That’s enough time for **170 local runs**.
+>
+> [Check the math](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/NOTES.md#replay-the-timing) · [See the hardware](#selected-work)
 
 ## ZOR
 
@@ -177,14 +183,15 @@ The same phone has a battery, a camera and Wi-Fi. I’ve explored three other us
 - [Campus grievance portal](https://github.com/Udaykiranjammula-alpha/STUDENT-GRIEVANCE-REDRESSAL-SYSTEM-SGRS-using-python) — Give students a tracking ID and let staff assign and resolve cases in Python.
 - [Banking and loans](https://github.com/Udaykiranjammula-alpha/Banking-Loan-Management-System-using-c) — Calculate repayments and keep a linked list of transactions in C11.
 
-## Tools I use
+## Where to start in the code
 
-| Area | Tools |
+| If you’re interested in | Start here |
 | --- | --- |
-| Firmware and timing | C, C++, ESP32, ESP-NOW |
-| Local inference | Linux, Android, Termux, llama.cpp |
-| Desktop and web | TypeScript, React, Electron, SQLite |
-| Automation and testing | Python, GitHub Actions |
+| C++ on ESP32 | [Where the timer starts and stops](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator/blob/9f12e983cb3c81ba383a902309f3eb9dd08c22ed/ESP32_Master/ESP32_Master.ino#L410-L458) |
+| Python on Windows | [When Sentinel clears an alert](https://github.com/Udaykiranjammula-alpha/ZOR-SENTINEL/blob/f73d5f0e79f1750cf2010fc6ca21635e2b0bce3f/backend/app/services/diagnostics.py#L280-L295) |
+| Kotlin on Android | [How Sorzor measures background noise](https://github.com/Udaykiranjammula-alpha/sorzor/blob/60662768e47f0152a65659820f4651d78e07c23a/app/src/main/java/com/uday/phoneai/service/VoiceInputHelper.kt#L64-L90) |
+| Linux and llama.cpp | [The Redmi launch settings](https://github.com/Udaykiranjammula-alpha/uday-ai-local-server/blob/bb6058e7ca0a2e0428258c9974f0dca1de28a525/server/start-server.sh#L11-L29) |
+| Electron and file formats | [How FileDNA checks a signature](https://github.com/Udaykiranjammula-alpha/file-dna/blob/dae12a96b268c2cfb8f2ae2d9a0501db208146ca/electron/services/forensic-engine.js#L205-L251) |
 
 ## GitHub activity
 

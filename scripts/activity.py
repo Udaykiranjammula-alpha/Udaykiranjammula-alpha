@@ -136,6 +136,16 @@ def mobile_summary(data):
     ])
 
 
+def headline(data):
+    days = calendar(data)
+    year = sum(n for _, n in days)
+    week = sum(n for _, n in days[-7:])
+    active = sum(n > 0 for _, n in days[-7:])
+    return (f'**{year:,} contributions** in 365 days · '
+            f'[{week:,} in the last 7 days](#twelve-weeks-of-code) · '
+            f'{active}/7 days active')
+
+
 def pulse(data):
     days = calendar(data)[-84:]
     stamp = datetime.fromisoformat(data['fetched_at'].replace('Z','+00:00')).astimezone(IST)
@@ -155,7 +165,7 @@ def pulse(data):
 def update_readme(data):
     path = ROOT/'README.md'
     text = path.read_text(encoding='utf8')
-    for key, render in [('pulse', pulse), ('activity', mobile_summary)]:
+    for key, render in [('headline', headline), ('pulse', pulse), ('activity', mobile_summary)]:
         start, end = f'<!-- {key}:start -->', f'<!-- {key}:end -->'
         before, block = text.split(start)
         _, after = block.split(end)

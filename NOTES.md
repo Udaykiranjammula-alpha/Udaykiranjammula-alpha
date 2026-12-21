@@ -112,6 +112,27 @@ At 22 µs per reference run, 170 runs would take 3,740 µs, leaving 14 µs. This
 
 [Inference benchmark and serial log](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator/blob/9f12e983cb3c81ba383a902309f3eb9dd08c22ed/benchmarks/benchmark-results.md) · [Separate matrix multiplication run](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator/blob/main/images/benchmark-result.png)
 
+## Replay the timing
+
+Run this snippet in Python 3. It uses one recorded inference, so it reproduces the arithmetic without needing either board.
+
+```python
+local_us = 22
+turnaround_us = 3754
+remote_compute_us = 13
+
+runs, remainder = divmod(turnaround_us, local_us)
+outside_compute = turnaround_us - remote_compute_us
+print(f"{runs} full local runs, {remainder} µs left")
+print(f"{outside_compute} µs outside the worker computation")
+```
+
+**Expected output** — 170 full runs with 14 µs left. The remaining 3,741 µs outside the worker computation includes communication and waiting. The log doesn’t separate those costs.
+
+**What if the worker computed its answer instantly?** Holding every other cost fixed, that would save 13 µs out of 3,754 µs, about 0.35%. That’s why my next experiment changes when the boards exchange data.
+
+[Check the original benchmark](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator/blob/9f12e983cb3c81ba383a902309f3eb9dd08c22ed/benchmarks/benchmark-results.md) · [Read the next experiment](#next-experiment)
+
 ## Next experiment
 
 **Proposed study.** Can a different execution order or a larger batch improve throughput without making the first answer too slow?
