@@ -18,12 +18,12 @@ I study computer science at KL University. I run neural networks on microcontrol
 
 | Project | Engineering question | Stack |
 | --- | --- | --- |
-| [ESP32 inference](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator) | When does sending work to a second board cost more than computing it locally? | C++, ESP-NOW |
-| [Uday AI](https://github.com/Udaykiranjammula-alpha/uday-ai-local-server) | Can a Redmi 7A with 2 GB of RAM serve a language model? | Linux, llama.cpp |
-| [Sentinel](https://github.com/Udaykiranjammula-alpha/ZOR-SENTINEL) | What caused a stutter 15 minutes ago? | Python, Windows |
-| [Sorzor](https://github.com/Udaykiranjammula-alpha/sorzor) | Can a voice assistant ignore a sudden knock? | Kotlin, Android |
-| [ZOR Music](#zor-music) | Can I browse my library and return to the current lyric with one hand? | Kotlin, Android |
-| [FileDNA](https://github.com/Udaykiranjammula-alpha/file-dna) | Does a file’s signature match its extension? | Electron, JavaScript |
+| [ESP32 inference](https://github.com/Udaykiranjammula-alpha/esp32-distributed-ml-accelerator) · [Timing lab](https://udaykiranjammula-alpha.github.io/esp32-distributed-ml-accelerator/) | When does sending work to a second board cost more than computing it locally? | C++, ESP-NOW |
+| [Uday AI](https://github.com/Udaykiranjammula-alpha/uday-ai-local-server) · [Inference lab](https://udaykiranjammula-alpha.github.io/uday-ai-local-server/) | Can a Redmi 7A with 2 GB of RAM serve a language model? | Linux, llama.cpp |
+| [Sentinel](https://github.com/Udaykiranjammula-alpha/ZOR-SENTINEL) · [Session demo](https://udaykiranjammula-alpha.github.io/ZOR-SENTINEL/session/) | What caused a stutter 15 minutes ago? | Python, Windows |
+| [Sorzor](https://github.com/Udaykiranjammula-alpha/sorzor) · [Voice preview](https://udaykiranjammula-alpha.github.io/sorzor/) | Can a voice assistant ignore a sudden knock? | Kotlin, Android |
+| [ZOR Music](#zor-music) · [Design study](https://udaykiranjammula-alpha.github.io/zor-music-showcase/) | Can I browse my library and return to the current lyric with one hand? | Kotlin, Android |
+| [FileDNA](https://github.com/Udaykiranjammula-alpha/file-dna) · [Inspect a file](https://udaykiranjammula-alpha.github.io/file-dna/) | Does a file’s signature match its extension? | Electron, JavaScript |
 
 **[▶ Watch Signal](https://cdn.jsdelivr.net/gh/Udaykiranjammula-alpha/Udaykiranjammula-alpha@main/motion/signal.mp4)** · 30 seconds · Original score · [Silent edition](https://github.com/Udaykiranjammula-alpha/Udaykiranjammula-alpha/blob/main/MOTION.md)
 
